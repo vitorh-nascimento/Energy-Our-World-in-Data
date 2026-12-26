@@ -22,6 +22,30 @@ ETL_Energy_GoldLayer = Job.from_dict(
                     "source": "WORKSPACE",
                 },
             },
+            {
+                "task_key": "Merge_FACT_Energy",
+                "depends_on": [
+                    {
+                        "task_key": "Merge_DIM_Country",
+                    },
+                ],
+                "notebook_task": {
+                    "notebook_path": f"{repo_path}/Notebooks/3_Gold/3_2_Gold_Fact_Energy",
+                    "source": "WORKSPACE",
+                },
+            },
+            {
+                "task_key": "Quality_Check",
+                "depends_on": [
+                    {
+                        "task_key": "Merge_FACT_Energy",
+                    },
+                ],
+                "notebook_task": {
+                    "notebook_path": f"{repo_path}/Notebooks/3_Gold/3_3_Gold_Quality_Check",
+                    "source": "WORKSPACE",
+                },
+            },
         ],
         "queue": {
             "enabled": True,
