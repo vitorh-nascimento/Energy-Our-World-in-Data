@@ -1,10 +1,8 @@
 # Databricks notebook source
 
 # Cria o catálogo 'our_world_in_data' se não existir e define-o como catálogo ativo.
-spark.sql("""
-            CREATE CATALOG IF NOT EXISTS our_world_in_data;
-            USE CATALOG our_world_in_data;
-          """)
+spark.sql("CREATE CATALOG IF NOT EXISTS our_world_in_data")
+spark.sql("USE CATALOG our_world_in_data")
 
 # COMMAND ----------
 
@@ -14,9 +12,15 @@ spark.sql("""
 # - gold_layer: dados agregados e modelados, prontos para tomada de decisão
 spark.sql("""
             CREATE SCHEMA IF NOT EXISTS bronze_layer
-            COMMENT 'Dados brutos ingeridos diretamente da fonte';
+            COMMENT 'Dados brutos ingeridos diretamente da fonte'
+          """)
+
+spark.sql("""
             CREATE SCHEMA IF NOT EXISTS silver_layer
-            COMMENT 'Dados tratados e filtrados';
+            COMMENT 'Dados tratados e filtrados'
+          """)
+
+spark.sql("""
             CREATE SCHEMA IF NOT EXISTS gold_layer
-            COMMENT 'Dados agregados e modelados, prontos para tomada de decisão';
+            COMMENT 'Dados agregados e modelados, prontos para tomada de decisão'
           """)
