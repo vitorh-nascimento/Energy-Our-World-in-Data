@@ -22,6 +22,18 @@ ETL_Energy_SilverLayer = Job.from_dict(
                     "source": "WORKSPACE",
                 },
             },
+            {
+                "task_key": "Transform_Energy",
+                "depends_on": [
+                    {
+                        "task_key": "Transform_Country",
+                    },
+                ],
+                "notebook_task": {
+                    "notebook_path": f"{repo_path}/Notebooks/2_Silver/2_3_Silver_Transform_Energy",
+                    "source": "WORKSPACE",
+                },
+            },
         ],
         "queue": {
             "enabled": True,
