@@ -60,12 +60,16 @@ A pasta `Jobs` tem a definição dos jobs, um por camada, e `Job_ETL_Energy`, qu
 
 ## O que já foi testado
 
-As transformações Silver e Gold, a checagem de qualidade e a consulta final rodaram em Spark 4.0.1 com Delta 4.0.0, fora do Databricks. Os valores da tabela de fatos foram comparados com o CSV original e são iguais.
+Em 26/12/2026, os 8 notebooks da lista acima rodaram em sequência no Databricks, em computação serverless, com o arquivo público de 27/04/2026.
 
-Nesse teste, a coluna `IDENTITY` da dimensão foi simulada e o CSV foi lido direto do disco. A ingestão Bronze, os jobs e a versão atual da Gold ainda não foram executados no Databricks.
+- A tabela de fatos ficou com 17.265 linhas de 220 países. A quantidade de valores preenchidos e a soma de cada coluna são iguais às do CSV original.
+- As 8 regras de qualidade passaram. Em um teste local, com uma amostra e erros provocados, a checagem acusou todos eles.
+- As tarefas dos três jobs por camada também rodaram, como execução avulsa. Os dados da Gold não mudaram ao rodar de novo.
+
+O job `ETL_Energy`, que chama os três em sequência, ainda não foi executado nesta versão.
 
 ## O que falta
 
-- Executar a versão atual completa no Databricks.
+- Criar os jobs e executar `ETL_Energy` de ponta a ponta.
 - Migrar para a nova versão da base do Our World in Data.
 - Montar um dashboard sobre a camada Gold.
