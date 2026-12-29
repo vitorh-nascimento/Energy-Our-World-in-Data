@@ -103,18 +103,18 @@
       "name": "energy_rank",
       "displayName": "Maiores consumidores em 2024",
       "queryLines": [
-        "SELECT Pais, stack(2, 'Eletricidade', Eletricidade, 'Energia total', Energia) AS (Tipo, Parte)\n",
-        "FROM (\n",
-        "  SELECT * FROM (\n",
-        "    SELECT CountryPT AS Pais, MEASURE(TotalEnergySupplyTWh) AS TWh, MEASURE(RenewablesSharePct) / 100 AS Eletricidade, MEASURE(RenewablesEnergySharePct) / 100 AS Energia\n",
-        "    FROM our_world_in_data.gold_layer.energy_metrics\n",
-        "    WHERE Year = 2024\n",
-        "    GROUP BY ALL\n",
-        "  )\n",
-        "  WHERE Energia IS NOT NULL\n",
-        "  ORDER BY TWh DESC\n",
-        "  LIMIT 15\n",
-        ")\n"
+        "WITH paises AS (\n",
+        "  SELECT CountryPT AS Pais, MEASURE(TotalEnergySupplyTWh) AS TWh, MEASURE(RenewablesSharePct) / 100 AS Eletricidade, MEASURE(RenewablesEnergySharePct) / 100 AS Energia\n",
+        "  FROM our_world_in_data.gold_layer.energy_metrics\n",
+        "  WHERE Year = 2024\n",
+        "  GROUP BY ALL\n",
+        "), maiores AS (\n",
+        "  SELECT * FROM paises WHERE Energia IS NOT NULL ORDER BY TWh DESC LIMIT 15\n",
+        "), ranking AS (\n",
+        "  SELECT *, ROW_NUMBER() OVER (ORDER BY Energia DESC) AS Posicao FROM maiores\n",
+        ")\n",
+        "SELECT CONCAT(LPAD(Posicao, 2, '0'), '. ', Pais) AS Pais, stack(2, 'Eletricidade', Eletricidade, 'Energia total', Energia) AS (Tipo, Parte)\n",
+        "FROM ranking\n"
       ]
     },
     {
@@ -1333,10 +1333,7 @@
                   "fieldName": "Pais",
                   "displayName": "País",
                   "scale": {
-                    "type": "categorical",
-                    "sort": {
-                      "by": "x-reversed"
-                    }
+                    "type": "categorical"
                   }
                 },
                 "x": {
@@ -1381,7 +1378,7 @@
                 "showTitle": true,
                 "title": "Parte renovável dos 15 maiores consumidores de energia",
                 "showDescription": true,
-                "description": "2024, na eletricidade e na energia total"
+                "description": "2024, na eletricidade e na energia total. Em ordem da parte renovável na energia total"
               }
             }
           },
