@@ -1,0 +1,281 @@
+questions:
+- id: bmk_01
+  question: Quanto de eletricidade o Brasil gerou em 2024?
+  paraphrases:
+  - Qual foi a geração elétrica brasileira em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(GenerationTWh), 1) AS GenerationTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Brasil' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - GenerationTWh
+  domain: Eletricidade
+  difficulty: easy
+  tags:
+  - nome_pt
+  mode: chat
+- id: bmk_02
+  question: Qual foi a parte renovável da eletricidade da Alemanha em 2025?
+  paraphrases:
+  - Em 2025, quantos por cento da eletricidade alemã veio de fontes renováveis?
+  ground_truth_sql: SELECT ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Alemanha' AND Year = 2025
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - RenewablesSharePct
+  domain: Renováveis
+  difficulty: easy
+  tags:
+  - nome_pt
+  mode: chat
+- id: bmk_03
+  question: Quanta eletricidade o mundo gerou em 2024?
+  paraphrases:
+  - Qual o total mundial de geração de eletricidade em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(GenerationTWh), 1) AS GenerationTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - GenerationTWh
+  domain: Eletricidade
+  difficulty: medium
+  tags:
+  - total_mundial
+  mode: chat
+- id: bmk_04
+  question: Qual a parte renovável da eletricidade do mundo em 2024?
+  paraphrases:
+  - Quantos por cento da eletricidade mundial foi renovável em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - RenewablesSharePct
+  domain: Renováveis
+  difficulty: medium
+  tags:
+  - razao_de_somas
+  mode: chat
+- id: bmk_05
+  question: Quais são os 5 maiores geradores de eletricidade?
+  paraphrases:
+  - Liste os 5 países que mais geram eletricidade.
+  ground_truth_sql: SELECT CountryPT, ROUND(MEASURE(GenerationTWh), 1) AS GenerationTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT HAVING MEASURE(GenerationTWh) IS NOT NULL ORDER BY GenerationTWh DESC LIMIT 5
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - GenerationTWh
+  domain: Eletricidade
+  difficulty: medium
+  tags:
+  - ano_padrao
+  mode: chat
+- id: bmk_06
+  question: Quais 3 países mais geraram energia solar em 2024?
+  paraphrases:
+  - Top 3 de geração solar em 2024
+  ground_truth_sql: SELECT CountryPT, ROUND(MEASURE(SolarTWh), 1) AS SolarTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT HAVING MEASURE(SolarTWh) IS NOT NULL ORDER BY SolarTWh DESC LIMIT 3
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - SolarTWh
+  domain: Eletricidade
+  difficulty: easy
+  tags:
+  - ranking
+  mode: chat
+- id: bmk_07
+  question: Qual era a intensidade de carbono da eletricidade da Polônia em 2024?
+  paraphrases:
+  - Quantos gramas de CO2 por kWh a Polônia emitiu em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(CarbonIntensityGCO2PerKWh), 1) AS CarbonIntensityGCO2PerKWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Polônia' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - CarbonIntensityGCO2PerKWh
+  domain: Emissões
+  difficulty: medium
+  tags:
+  - unidade
+  mode: chat
+- id: bmk_08
+  question: Quantos países têm dado de geração de eletricidade em 2025?
+  paraphrases:
+  - O ano de 2025 tem quantos países com geração informada?
+  ground_truth_sql: SELECT MEASURE(CountriesWithData) AS CountriesWithData FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2025
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - CountriesWithData
+  domain: Eletricidade
+  difficulty: medium
+  tags:
+  - ano_incompleto
+  mode: chat
+- id: bmk_09
+  question: Quanta eletricidade a França gerou com energia nuclear em 2023?
+  paraphrases:
+  - Geração nuclear francesa em 2023
+  ground_truth_sql: SELECT ROUND(MEASURE(NuclearTWh), 1) AS NuclearTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'França' AND Year = 2023
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - NuclearTWh
+  domain: Eletricidade
+  difficulty: easy
+  tags:
+  - fonte
+  mode: chat
+- id: bmk_10
+  question: Qual foi a oferta total de energia dos Estados Unidos em 2024?
+  paraphrases:
+  - Quanta energia no total os EUA usaram em 2024, contando transporte e calor?
+  ground_truth_sql: SELECT ROUND(MEASURE(TotalEnergySupplyTWh), 1) AS TotalEnergySupplyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Estados Unidos' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - TotalEnergySupplyTWh
+  domain: Eletricidade
+  difficulty: medium
+  tags:
+  - energia_total
+  mode: chat
+- id: bmk_11
+  question: Em que ano, desde 2000, a parte renovável da eletricidade do Brasil foi menor?
+  paraphrases:
+  - Qual o pior ano do Brasil em percentual renovável desde 2000?
+  ground_truth_sql: SELECT Year, ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Brasil' AND Year >= 2000 GROUP BY Year ORDER BY RenewablesSharePct LIMIT 1
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - RenewablesSharePct
+  domain: Renováveis
+  difficulty: hard
+  tags:
+  - minimo
+  mode: chat
+- id: bmk_12
+  question: Entre os países que geraram mais de 100 TWh em 2024, quais 5 têm a maior parte renovável?
+  paraphrases:
+  - Dos países acima de 100 TWh em 2024, quais são os 5 mais renováveis?
+  ground_truth_sql: SELECT CountryPT, ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT HAVING MEASURE(GenerationTWh) > 100 ORDER BY RenewablesSharePct DESC LIMIT 5
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - RenewablesSharePct
+  domain: Renováveis
+  difficulty: hard
+  tags:
+  - filtro_em_medida
+  mode: chat
+- id: bmk_13
+  question: Quanto a China gerou com carvão em 2024?
+  paraphrases:
+  - Geração chinesa a carvão em 2024, em TWh
+  ground_truth_sql: SELECT ROUND(MEASURE(CoalTWh), 1) AS CoalTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'China' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - CoalTWh
+  domain: Eletricidade
+  difficulty: easy
+  tags:
+  - fonte
+  mode: chat
+- id: bmk_14
+  question: Qual foi a parte fóssil da eletricidade mundial em 2010?
+  paraphrases:
+  - Em 2010, quantos por cento da eletricidade do mundo veio de fontes fósseis?
+  ground_truth_sql: SELECT ROUND(MEASURE(FossilSharePct), 1) AS FossilSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2010
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - FossilSharePct
+  domain: Eletricidade
+  difficulty: medium
+  tags:
+  - razao_de_somas
+  mode: chat
+- id: bmk_15
+  question: Qual foi a geração de eletricidade por pessoa na Islândia em 2024, em kWh?
+  paraphrases:
+  - Quantos kWh por habitante a Islândia gerou em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(GenerationPerCapitaKWh), 1) AS GenerationPerCapitaKWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Islândia' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - GenerationPerCapitaKWh
+  domain: Eletricidade
+  difficulty: medium
+  tags:
+  - por_pessoa
+  mode: chat
+- id: bmk_16
+  question: Quanto a energia eólica gerou por ano no Reino Unido de 2020 a 2024?
+  paraphrases:
+  - Geração eólica anual do Reino Unido entre 2020 e 2024
+  ground_truth_sql: SELECT Year, ROUND(MEASURE(WindTWh), 1) AS WindTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Reino Unido' AND Year BETWEEN 2020 AND 2024 GROUP BY Year ORDER BY Year
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - WindTWh
+  domain: Eletricidade
+  difficulty: medium
+  tags:
+  - serie
+  mode: chat
+- id: bmk_17
+  question: Qual foi a importação líquida de eletricidade da Itália em 2024?
+  paraphrases:
+  - Quanto a Itália importou de eletricidade, já descontando o que exportou, em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(NetImportsTWh), 1) AS NetImportsTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Itália' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - NetImportsTWh
+  domain: Eletricidade
+  difficulty: medium
+  tags:
+  - saldo
+  mode: chat
+- id: bmk_18
+  question: Quais 5 países mais emitiram CO2 na geração de eletricidade em 2024?
+  paraphrases:
+  - Top 5 em emissões da eletricidade em 2024
+  ground_truth_sql: SELECT CountryPT, ROUND(MEASURE(EmissionsMtCO2e), 1) AS EmissionsMtCO2e FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT HAVING MEASURE(EmissionsMtCO2e) IS NOT NULL ORDER BY EmissionsMtCO2e DESC LIMIT 5
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - EmissionsMtCO2e
+  domain: Eletricidade
+  difficulty: medium
+  tags:
+  - ranking
+  mode: chat
+- id: bmk_19
+  question: Qual foi a demanda de eletricidade do Japão em 2022?
+  paraphrases:
+  - Quanto o Japão consumiu de eletricidade em 2022?
+  ground_truth_sql: SELECT ROUND(MEASURE(DemandTWh), 1) AS DemandTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Japão' AND Year = 2022
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - DemandTWh
+  domain: Eletricidade
+  difficulty: easy
+  tags:
+  - sinonimo
+  mode: chat
+- id: bmk_20
+  question: Quantos TWh de energia solar o mundo gerou por ano de 2015 a 2024?
+  paraphrases:
+  - Evolução anual da geração solar mundial entre 2015 e 2024
+  ground_truth_sql: SELECT Year, ROUND(MEASURE(SolarTWh), 1) AS SolarTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year BETWEEN 2015 AND 2024 GROUP BY Year ORDER BY Year
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - SolarTWh
+  domain: Eletricidade
+  difficulty: medium
+  tags:
+  - total_mundial
+  mode: chat

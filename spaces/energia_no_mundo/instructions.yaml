@@ -1,0 +1,17 @@
+example_question_sqls:
+- question: Como evoluiu a parte renovável da eletricidade da Argentina desde 2010?
+  sql: SELECT Year, ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Argentina' AND Year >= 2010 GROUP BY Year ORDER BY Year
+- question: Quais são os 5 países que mais geram energia nuclear?
+  sql: WITH paises AS (SELECT CountryPT, ROUND(MEASURE(NuclearTWh), 1) AS NuclearTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT) SELECT CountryPT, NuclearTWh FROM paises WHERE NuclearTWh IS NOT NULL ORDER BY NuclearTWh DESC LIMIT 5
+- question: Entre os países que geram mais de 200 TWh, quais têm a menor parte fóssil?
+  sql: WITH paises AS (SELECT CountryPT, MEASURE(GenerationTWh) AS GenerationTWh, ROUND(MEASURE(FossilSharePct), 1) AS FossilSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT) SELECT CountryPT, FossilSharePct FROM paises WHERE GenerationTWh > 200 ORDER BY FossilSharePct LIMIT 10
+text_instructions:
+- Responda em português, com frases curtas, e diga sempre o ano do dado.
+- 'Quando a pergunta não disser o ano, use 2024 em rankings, totais mundiais e comparações entre países. 2025 só tem 90 dos 220 países: se a pergunta pedir ranking ou total de 2025, responda e avise que o ano está incompleto.'
+- 'Para o mundo, agregue todos os países sem filtrar país. Os dados não têm continentes nem blocos como União Europeia ou OCDE: diga isso em vez de estimar. O Kosovo não está na base.'
+- Energia total inclui transporte e calor. Se a pergunta falar só em "energia" de forma ambígua, pergunte se é eletricidade ou energia total.
+- Arredonde percentuais e TWh com uma casa decimal.
+sample_questions:
+- question: Como a eletricidade renovável cresceu na China desde 2010?
+- question: Quais países têm a eletricidade com mais carbono por kWh?
+- question: Compare Brasil e Portugal em energia eólica desde 2015

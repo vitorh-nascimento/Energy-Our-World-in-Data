@@ -1,0 +1,607 @@
+{
+  "version": 2,
+  "config": {
+    "sample_questions": [
+      {
+        "id": "3b93ba5177f05bb1805e69ff9929968f",
+        "question": [
+          "Compare Brasil e Portugal em energia eólica desde 2015"
+        ]
+      },
+      {
+        "id": "57d65e67ac8552d9b7201a96b1bd3b56",
+        "question": [
+          "Quais países têm a eletricidade com mais carbono por kWh?"
+        ]
+      },
+      {
+        "id": "848158818441579aab4c23d54cb241b0",
+        "question": [
+          "Como a eletricidade renovável cresceu na China desde 2010?"
+        ]
+      }
+    ]
+  },
+  "data_sources": {
+    "metric_views": [
+      {
+        "identifier": "our_world_in_data.gold_layer.energy_metrics",
+        "description": [
+          "Medidas de energia por país e ano, de 1700 a 2025, com cobertura ampla de eletricidade a partir de 2000. Uma linha de país por ano; não há linha pronta para o mundo ou para continentes. O total mundial é a soma dos países."
+        ],
+        "column_configs": [
+          {
+            "column_name": "CarbonIntensityGCO2PerKWh",
+            "description": [
+              "Gramas de CO2 equivalente por kWh gerado"
+            ],
+            "synonyms": [
+              "eletricidade mais limpa",
+              "eletricidade mais suja",
+              "intensidade de carbono"
+            ]
+          },
+          {
+            "column_name": "CoalTWh",
+            "description": [
+              "Carvão (TWh), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "geração a carvão"
+            ]
+          },
+          {
+            "column_name": "CountriesWithData",
+            "description": [
+              "Quantidade de países com eletricidade gerada informada. Use para ver se o ano está completo"
+            ],
+            "synonyms": [
+              "cobertura",
+              "quantos países têm dado"
+            ]
+          },
+          {
+            "column_name": "CountryEN",
+            "description": [
+              "Nome do país em inglês, como na fonte"
+            ],
+            "synonyms": [
+              "country"
+            ],
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "CountryIsoCode",
+            "description": [
+              "Código ISO de três letras, por exemplo BRA"
+            ],
+            "synonyms": [
+              "sigla do país"
+            ],
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "CountryPT",
+            "description": [
+              "País, com nome em português do Brasil"
+            ],
+            "synonyms": [
+              "nação",
+              "nome do país",
+              "país"
+            ],
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "DemandTWh",
+            "description": [
+              "Demanda de eletricidade (TWh), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "consumo de eletricidade"
+            ]
+          },
+          {
+            "column_name": "EmissionsMtCO2e",
+            "description": [
+              "Emissões da eletricidade (Mt CO2e), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "CO2 da eletricidade",
+              "emissões"
+            ]
+          },
+          {
+            "column_name": "FossilSharePct",
+            "description": [
+              "Eletricidade de carvão, gás e óleo dividida pela eletricidade gerada"
+            ],
+            "synonyms": [
+              "participação fóssil",
+              "percentual fóssil"
+            ]
+          },
+          {
+            "column_name": "FossilTWh",
+            "description": [
+              "Eletricidade fóssil (TWh), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "combustíveis fósseis",
+              "geração fóssil"
+            ]
+          },
+          {
+            "column_name": "GasTWh",
+            "description": [
+              "Gás (TWh), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "gás natural"
+            ]
+          },
+          {
+            "column_name": "GenerationPerCapitaKWh",
+            "description": [
+              "Eletricidade gerada por habitante no ano, em kWh"
+            ],
+            "synonyms": [
+              "eletricidade por habitante",
+              "geração per capita"
+            ]
+          },
+          {
+            "column_name": "GenerationTWh",
+            "description": [
+              "Eletricidade gerada (TWh), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "energia elétrica gerada",
+              "geração",
+              "produção de eletricidade"
+            ]
+          },
+          {
+            "column_name": "HydroTWh",
+            "description": [
+              "Hidrelétrica (TWh), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "hidrelétricas",
+              "hidro",
+              "água"
+            ]
+          },
+          {
+            "column_name": "NetImportsTWh",
+            "description": [
+              "Importação líquida (TWh). Negativo quando o país exporta mais"
+            ],
+            "synonyms": [
+              "importação menos exportação",
+              "saldo de importação"
+            ]
+          },
+          {
+            "column_name": "NuclearTWh",
+            "description": [
+              "Nuclear (TWh), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "geração nuclear"
+            ]
+          },
+          {
+            "column_name": "OilTWh",
+            "description": [
+              "Óleo (TWh), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "petróleo"
+            ]
+          },
+          {
+            "column_name": "OtherRenewablesTWh",
+            "description": [
+              "Outras renováveis (TWh), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "bioenergia",
+              "biomassa"
+            ]
+          },
+          {
+            "column_name": "RenewablesSharePct",
+            "description": [
+              "Eletricidade renovável dividida pela eletricidade gerada. Para um grupo de países, soma antes de dividir"
+            ],
+            "synonyms": [
+              "matriz renovável",
+              "participação renovável",
+              "percentual renovável"
+            ]
+          },
+          {
+            "column_name": "RenewablesTWh",
+            "description": [
+              "Eletricidade renovável (TWh), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "energia limpa renovável",
+              "geração renovável"
+            ]
+          },
+          {
+            "column_name": "SolarTWh",
+            "description": [
+              "Solar (TWh), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "fotovoltaica",
+              "geração solar"
+            ]
+          },
+          {
+            "column_name": "TotalEnergySupplyTWh",
+            "description": [
+              "Oferta total de energia em TWh, incluindo transporte e calor. Não é só eletricidade"
+            ],
+            "synonyms": [
+              "consumo total de energia",
+              "energia primária"
+            ]
+          },
+          {
+            "column_name": "WindTWh",
+            "description": [
+              "Eólica (TWh), soma dos países e anos filtrados"
+            ],
+            "synonyms": [
+              "geração eólica",
+              "vento"
+            ]
+          },
+          {
+            "column_name": "Year",
+            "description": [
+              "Ano da medição. 2024 é o último ano com quase todos os países; 2025 ainda está incompleto"
+            ],
+            "synonyms": [
+              "ano"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "instructions": {
+    "text_instructions": [
+      {
+        "id": "c914d1f9ea0d5c4a907add1b7a43967e",
+        "content": [
+          "Responda em português, com frases curtas, e diga sempre o ano do dado.",
+          "Quando a pergunta não disser o ano, use 2024 em rankings, totais mundiais e comparações entre países. 2025 só tem 90 dos 220 países: se a pergunta pedir ranking ou total de 2025, responda e avise que o ano está incompleto.",
+          "Para o mundo, agregue todos os países sem filtrar país. Os dados não têm continentes nem blocos como União Europeia ou OCDE: diga isso em vez de estimar. O Kosovo não está na base.",
+          "Energia total inclui transporte e calor. Se a pergunta falar só em \"energia\" de forma ambígua, pergunte se é eletricidade ou energia total.",
+          "Arredonde percentuais e TWh com uma casa decimal."
+        ]
+      }
+    ],
+    "example_question_sqls": [
+      {
+        "id": "4e371a173393541eb9e3eb55d01aba02",
+        "question": [
+          "Como evoluiu a parte renovável da eletricidade da Argentina desde 2010?"
+        ],
+        "sql": [
+          "SELECT Year, ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Argentina' AND Year >= 2010 GROUP BY Year ORDER BY Year"
+        ]
+      },
+      {
+        "id": "bacb053ec0b85506ac08b82b52b4c327",
+        "question": [
+          "Quais são os 5 países que mais geram energia nuclear?"
+        ],
+        "sql": [
+          "WITH paises AS (SELECT CountryPT, ROUND(MEASURE(NuclearTWh), 1) AS NuclearTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT) SELECT CountryPT, NuclearTWh FROM paises WHERE NuclearTWh IS NOT NULL ORDER BY NuclearTWh DESC LIMIT 5"
+        ]
+      },
+      {
+        "id": "d9551af37d3a5ecf9bcc6e8b1810aaa3",
+        "question": [
+          "Entre os países que geram mais de 200 TWh, quais têm a menor parte fóssil?"
+        ],
+        "sql": [
+          "WITH paises AS (SELECT CountryPT, MEASURE(GenerationTWh) AS GenerationTWh, ROUND(MEASURE(FossilSharePct), 1) AS FossilSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT) SELECT CountryPT, FossilSharePct FROM paises WHERE GenerationTWh > 200 ORDER BY FossilSharePct LIMIT 10"
+        ]
+      }
+    ]
+  },
+  "benchmarks": {
+    "questions": [
+      {
+        "id": "0891b2a963e55dbd821d21c64cbb51b8",
+        "question": [
+          "Em que ano, desde 2000, a parte renovável da eletricidade do Brasil foi menor?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT Year, ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Brasil' AND Year >= 2000 GROUP BY Year ORDER BY RenewablesSharePct LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "16b5a162f84655c981d0287709d93d9c",
+        "question": [
+          "Quanto a China gerou com carvão em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(CoalTWh), 1) AS CoalTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'China' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "23afa40b0ecb5efe850d95970de5e00f",
+        "question": [
+          "Qual foi a demanda de eletricidade do Japão em 2022?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(DemandTWh), 1) AS DemandTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Japão' AND Year = 2022"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "278ac3328bf35c488974794e0562a410",
+        "question": [
+          "Entre os países que geraram mais de 100 TWh em 2024, quais 5 têm a maior parte renovável?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT CountryPT, ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT HAVING MEASURE(GenerationTWh) > 100 ORDER BY RenewablesSharePct DESC LIMIT 5"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "313f932ec8505b9dafd1f2be26c48b6d",
+        "question": [
+          "Qual foi a oferta total de energia dos Estados Unidos em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(TotalEnergySupplyTWh), 1) AS TotalEnergySupplyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Estados Unidos' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "35cf3682bb6454bbbaffd0931703795e",
+        "question": [
+          "Quais são os 5 maiores geradores de eletricidade?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT CountryPT, ROUND(MEASURE(GenerationTWh), 1) AS GenerationTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT HAVING MEASURE(GenerationTWh) IS NOT NULL ORDER BY GenerationTWh DESC LIMIT 5"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "3694c32f67cb500eae968f0b7cba3047",
+        "question": [
+          "Quantos TWh de energia solar o mundo gerou por ano de 2015 a 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT Year, ROUND(MEASURE(SolarTWh), 1) AS SolarTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year BETWEEN 2015 AND 2024 GROUP BY Year ORDER BY Year"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "3bee7da2655752aab3c67445ae693446",
+        "question": [
+          "Quanto a energia eólica gerou por ano no Reino Unido de 2020 a 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT Year, ROUND(MEASURE(WindTWh), 1) AS WindTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Reino Unido' AND Year BETWEEN 2020 AND 2024 GROUP BY Year ORDER BY Year"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "50888d5e144c595a910daccc6152bf24",
+        "question": [
+          "Qual era a intensidade de carbono da eletricidade da Polônia em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(CarbonIntensityGCO2PerKWh), 1) AS CarbonIntensityGCO2PerKWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Polônia' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "5ad3f006c2315dccb1c34138d0bc18f2",
+        "question": [
+          "Qual foi a parte renovável da eletricidade da Alemanha em 2025?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Alemanha' AND Year = 2025"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "71b57a9ef4bc5c3bab0daf821ffaa3bd",
+        "question": [
+          "Qual foi a parte fóssil da eletricidade mundial em 2010?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(FossilSharePct), 1) AS FossilSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2010"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "9c18c8fc47885ae19bac1c4ca76bfbfa",
+        "question": [
+          "Quantos países têm dado de geração de eletricidade em 2025?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT MEASURE(CountriesWithData) AS CountriesWithData FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2025"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aba38438abf055c885bae7f3cd01f32c",
+        "question": [
+          "Quais 5 países mais emitiram CO2 na geração de eletricidade em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT CountryPT, ROUND(MEASURE(EmissionsMtCO2e), 1) AS EmissionsMtCO2e FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT HAVING MEASURE(EmissionsMtCO2e) IS NOT NULL ORDER BY EmissionsMtCO2e DESC LIMIT 5"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b338b78aeb6050c7a6c15c8c9b119e7c",
+        "question": [
+          "Quais 3 países mais geraram energia solar em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT CountryPT, ROUND(MEASURE(SolarTWh), 1) AS SolarTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT HAVING MEASURE(SolarTWh) IS NOT NULL ORDER BY SolarTWh DESC LIMIT 3"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ce004b2b117150c8a3033da47e9c6c93",
+        "question": [
+          "Quanto de eletricidade o Brasil gerou em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(GenerationTWh), 1) AS GenerationTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Brasil' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "efe3d50c8d6a546e8788685b9a174a07",
+        "question": [
+          "Quanta eletricidade o mundo gerou em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(GenerationTWh), 1) AS GenerationTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f39e974d2bf05eee8cdc21e5c4f35b06",
+        "question": [
+          "Qual a parte renovável da eletricidade do mundo em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fde7e31f427752c6bb2a68678f096bd1",
+        "question": [
+          "Qual foi a importação líquida de eletricidade da Itália em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(NetImportsTWh), 1) AS NetImportsTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Itália' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fe15a1466c3b5e7c97f72525c822c72a",
+        "question": [
+          "Quanta eletricidade a França gerou com energia nuclear em 2023?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(NuclearTWh), 1) AS NuclearTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'França' AND Year = 2023"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fedc2dfe66885b2392f877c4d4ca4ce8",
+        "question": [
+          "Qual foi a geração de eletricidade por pessoa na Islândia em 2024, em kWh?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(GenerationPerCapitaKWh), 1) AS GenerationPerCapitaKWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Islândia' AND Year = 2024"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

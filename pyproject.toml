@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# spark, dbutils e display existem dentro do notebook. SQL e textos longos ficam em uma linha.
+"Notebooks/**" = ["F821", "E501"]
+"tests/**" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

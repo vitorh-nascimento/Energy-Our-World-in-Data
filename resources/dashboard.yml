@@ -1,0 +1,8 @@
+resources:
+  dashboards:
+    dashboard_energia:
+      display_name: Energia no mundo
+      file_path: ../dashboards/energia_no_mundo.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      # As consultas rodam com o acesso de quem abre o dashboard.
+      embed_credentials: false

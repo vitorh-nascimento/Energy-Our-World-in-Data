@@ -1,0 +1,152 @@
+metric_views:
+- identifier: our_world_in_data.gold_layer.energy_metrics
+  description:
+  - Medidas de energia por país e ano, de 1700 a 2025, com cobertura ampla de eletricidade a partir de 2000. Uma linha de país por ano; não há linha pronta para o mundo ou para continentes. O total mundial é a soma dos países.
+  column_configs:
+  - column_name: CountryPT
+    description:
+    - País, com nome em português do Brasil
+    synonyms:
+    - país
+    - nome do país
+    - nação
+    enable_entity_matching: true
+    enable_format_assistance: true
+  - column_name: CountryEN
+    description:
+    - Nome do país em inglês, como na fonte
+    synonyms:
+    - country
+    enable_entity_matching: true
+    enable_format_assistance: true
+  - column_name: CountryIsoCode
+    description:
+    - Código ISO de três letras, por exemplo BRA
+    synonyms:
+    - sigla do país
+    enable_entity_matching: true
+    enable_format_assistance: true
+  - column_name: Year
+    description:
+    - Ano da medição. 2024 é o último ano com quase todos os países; 2025 ainda está incompleto
+    synonyms:
+    - ano
+  - column_name: GenerationTWh
+    description:
+    - Eletricidade gerada (TWh), soma dos países e anos filtrados
+    synonyms:
+    - geração
+    - produção de eletricidade
+    - energia elétrica gerada
+  - column_name: RenewablesTWh
+    description:
+    - Eletricidade renovável (TWh), soma dos países e anos filtrados
+    synonyms:
+    - geração renovável
+    - energia limpa renovável
+  - column_name: FossilTWh
+    description:
+    - Eletricidade fóssil (TWh), soma dos países e anos filtrados
+    synonyms:
+    - geração fóssil
+    - combustíveis fósseis
+  - column_name: NuclearTWh
+    description:
+    - Nuclear (TWh), soma dos países e anos filtrados
+    synonyms:
+    - geração nuclear
+  - column_name: HydroTWh
+    description:
+    - Hidrelétrica (TWh), soma dos países e anos filtrados
+    synonyms:
+    - hidro
+    - hidrelétricas
+    - água
+  - column_name: SolarTWh
+    description:
+    - Solar (TWh), soma dos países e anos filtrados
+    synonyms:
+    - geração solar
+    - fotovoltaica
+  - column_name: WindTWh
+    description:
+    - Eólica (TWh), soma dos países e anos filtrados
+    synonyms:
+    - vento
+    - geração eólica
+  - column_name: OtherRenewablesTWh
+    description:
+    - Outras renováveis (TWh), soma dos países e anos filtrados
+    synonyms:
+    - bioenergia
+    - biomassa
+  - column_name: CoalTWh
+    description:
+    - Carvão (TWh), soma dos países e anos filtrados
+    synonyms:
+    - geração a carvão
+  - column_name: GasTWh
+    description:
+    - Gás (TWh), soma dos países e anos filtrados
+    synonyms:
+    - gás natural
+  - column_name: OilTWh
+    description:
+    - Óleo (TWh), soma dos países e anos filtrados
+    synonyms:
+    - petróleo
+  - column_name: DemandTWh
+    description:
+    - Demanda de eletricidade (TWh), soma dos países e anos filtrados
+    synonyms:
+    - consumo de eletricidade
+  - column_name: NetImportsTWh
+    description:
+    - Importação líquida (TWh). Negativo quando o país exporta mais
+    synonyms:
+    - importação menos exportação
+    - saldo de importação
+  - column_name: EmissionsMtCO2e
+    description:
+    - Emissões da eletricidade (Mt CO2e), soma dos países e anos filtrados
+    synonyms:
+    - emissões
+    - CO2 da eletricidade
+  - column_name: TotalEnergySupplyTWh
+    description:
+    - Oferta total de energia em TWh, incluindo transporte e calor. Não é só eletricidade
+    synonyms:
+    - energia primária
+    - consumo total de energia
+  - column_name: RenewablesSharePct
+    description:
+    - Eletricidade renovável dividida pela eletricidade gerada. Para um grupo de países, soma antes de dividir
+    synonyms:
+    - participação renovável
+    - percentual renovável
+    - matriz renovável
+  - column_name: FossilSharePct
+    description:
+    - Eletricidade de carvão, gás e óleo dividida pela eletricidade gerada
+    synonyms:
+    - participação fóssil
+    - percentual fóssil
+  - column_name: CarbonIntensityGCO2PerKWh
+    description:
+    - Gramas de CO2 equivalente por kWh gerado
+    synonyms:
+    - intensidade de carbono
+    - eletricidade mais suja
+    - eletricidade mais limpa
+  - column_name: GenerationPerCapitaKWh
+    description:
+    - Eletricidade gerada por habitante no ano, em kWh
+    synonyms:
+    - geração per capita
+    - eletricidade por habitante
+  - column_name: CountriesWithData
+    description:
+    - Quantidade de países com eletricidade gerada informada. Use para ver se o ano está completo
+    synonyms:
+    - cobertura
+    - quantos países têm dado
