@@ -22,7 +22,7 @@ columns = {
     "OtherRenewableElectricityTWh": ("DOUBLE", "Eletricidade de outras renováveis, incluindo bioenergia, em TWh"),
     "FossilElectricityTWh": ("DOUBLE", "Eletricidade de carvão, gás e óleo, em TWh"),
     "RenewablesElectricityTWh": ("DOUBLE", "Eletricidade renovável: hidro, solar, eólica e outras, em TWh"),
-    "ElectricityEmissionsMtCO2e": ("DOUBLE", "Emissões da geração de eletricidade, em milhões de toneladas de CO2 equivalente"),
+    "ElectricityEmissionsMtCO2e": ("DOUBLE", "Emissões de ciclo de vida da eletricidade gerada, em milhões de toneladas de CO2 equivalente"),
     "BioenergyElectricityTWh": ("DOUBLE", "Eletricidade de bioenergia (biomassa, biogás e resíduos), em TWh. Já está dentro de outras renováveis"),
     "GeothermalAndOtherElectricityTWh": ("DOUBLE", "Eletricidade geotérmica e de outras renováveis sem bioenergia, em TWh. Já está dentro de outras renováveis"),
     "CoalEnergyTWh": ("DOUBLE", "Carvão na oferta total de energia, em TWh. Inclui o que vira eletricidade"),
@@ -44,6 +44,14 @@ if not spark.catalog.tableExists(table) or spark.table(table).columns != list(co
         CREATE OR REPLACE TABLE {table} ({definition})
         COMMENT 'Fatos de energia: uma linha por país e ano. 2025 ainda não tem todos os países.'
     """)
+
+# COMMAND ----------
+
+# Só grava comentário diferente, para não criar uma versão nova da tabela a cada execução.
+for column in spark.catalog.listColumns(table):
+    comment = columns[column.name][1]
+    if column.description != comment:
+        spark.sql(f"ALTER TABLE {table} ALTER COLUMN {column.name} COMMENT '{comment}'")
 
 # COMMAND ----------
 

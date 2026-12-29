@@ -36,7 +36,7 @@ spark.sql(f"""
 # COMMAND ----------
 
 # Só grava o que está diferente. Repetir o mesmo comentário criaria uma versão nova da tabela a cada execução.
-table_comment = "Dimensão de países: uma linha por código ISO. O Kosovo fica fora porque a fonte não informa código ISO para ele."
+table_comment = "Dimensão de países: uma linha por código ISO. Ficam fora o Kosovo e países que deixaram de existir, como URSS e Iugoslávia, porque a fonte não informa código ISO para eles."
 column_comments = {
     "CountrySK": "Chave do país, usada na tabela de fatos",
     "CountryName": "Nome do país em inglês, como na fonte",

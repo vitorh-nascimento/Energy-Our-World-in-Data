@@ -112,7 +112,7 @@ measures:
   - name: EmissionsMtCO2e
     expr: "SUM(source.ElectricityEmissionsMtCO2e)"
     display_name: "Emissões da eletricidade (Mt CO2e)"
-    comment: "Emissões da eletricidade (Mt CO2e), soma dos países e anos filtrados"
+    comment: "Emissões de ciclo de vida da eletricidade (Mt CO2e), soma dos países e anos filtrados"
     synonyms: ["emissões", "CO2 da eletricidade"]
   - name: TotalEnergySupplyTWh
     expr: "SUM(source.TotalEnergySupplyTWh)"
@@ -182,7 +182,7 @@ measures:
   - name: CarbonIntensityGCO2PerKWh
     expr: "1000 * SUM(source.ElectricityEmissionsMtCO2e) FILTER (WHERE source.ElectricityGenerationTWh IS NOT NULL) / NULLIF(SUM(source.ElectricityGenerationTWh) FILTER (WHERE source.ElectricityEmissionsMtCO2e IS NOT NULL), 0)"
     display_name: "Intensidade de carbono (g CO2e/kWh)"
-    comment: "Gramas de CO2 equivalente por kWh gerado"
+    comment: "Gramas de CO2 equivalente por kWh gerado, contando o ciclo de vida de cada fonte"
     synonyms: ["intensidade de carbono", "eletricidade mais suja", "eletricidade mais limpa"]
   - name: GenerationPerCapitaKWh
     expr: "1000000000 * SUM(source.ElectricityGenerationTWh) FILTER (WHERE source.Population IS NOT NULL) / NULLIF(SUM(source.Population) FILTER (WHERE source.ElectricityGenerationTWh IS NOT NULL), 0)"

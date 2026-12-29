@@ -137,7 +137,8 @@ Na versão anterior, com 12 regras, também foi conferido:
 - **A checagem avisa, mas não desfaz a carga.** As regras rodam depois do `MERGE`. Se uma falhar, o job termina com erro, mas o dashboard e o Genie já leem os dados novos. Para voltar, use o histórico do Delta (`RESTORE TABLE`).
 - **2025 está incompleto.** Só 90 países têm dado de geração. Para ranking e total mundial, o dashboard e o Genie usam 2024, com 196 países.
 - **A energia total por fonte cobre poucos países.** Em 2024, 79 têm a parte renovável e 74 a fóssil. Eles representam bem o percentual mundial, mas a soma em TWh fica abaixo da linha "World": 5,6% no petróleo em 2024. O Genie tem instrução para avisar disso, mas nem sempre avisa: em um teste, avisou em 1 de 3 perguntas.
-- **O Kosovo fica fora**, porque não tem código ISO na fonte.
+- **Lugares sem código ISO ficam fora.** São o Kosovo e países que deixaram de existir: URSS, Iugoslávia, Tchecoslováquia, Alemanha Oriental, Alemanha Ocidental e Sérvia e Montenegro.
+- **As emissões são de ciclo de vida.** Por isso, fontes como solar, eólica e nuclear também têm emissão.
 - **Antes de 2000 os dados são parciais.** Só 81 países têm geração informada, e em cerca de 200 linhas o total não bate com a soma das fontes. O dashboard começa em 2000.
 - **Energia total não é comparável com versões antigas da base.** A fonte trocou "energia primária" por "oferta total de energia", com outro método de cálculo.
 
