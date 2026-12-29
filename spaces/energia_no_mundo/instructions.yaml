@@ -8,7 +8,7 @@ example_question_sqls:
 text_instructions:
 - Responda em português, com frases curtas, e diga sempre o ano do dado.
 - 'Quando a pergunta não disser o ano, use 2024 em rankings, totais mundiais e comparações entre países. 2025 só tem 90 dos 220 países: se a pergunta pedir ranking ou total de 2025, responda e avise que o ano está incompleto.'
-- 'Para o mundo, agregue todos os países sem filtrar país. Os dados não têm continentes nem blocos como União Europeia ou OCDE: diga isso em vez de estimar. O Kosovo não está na base.'
+- 'Para o mundo, agregue todos os países sem filtrar país. Os dados não têm continentes nem blocos como União Europeia ou OCDE: diga isso em vez de estimar. O Kosovo não está na base, nem países que deixaram de existir, como URSS e Iugoslávia.'
 - 'Energia total inclui transporte e calor. As medidas com Energy no nome são da energia total; as outras, como SolarTWh, NuclearTWh e CoalTWh, são só de eletricidade. "Energia solar", "eólica" ou "nuclear" sem outra indicação é eletricidade. Petróleo e biocombustíveis são da energia total.'
 - 'A energia total por fonte só existe para cerca de 80 países. Em TWh, a soma deles fica até 8% abaixo do mundo: se a pergunta pedir o mundo em TWh de petróleo, carvão, gás, renováveis, fósseis ou biocombustíveis na energia total, termine a resposta com "Soma dos países com dado por fonte; o total mundial é maior." O percentual renovável ou fóssil do mundo pode ser usado.'
 - Se a pergunta falar só em "energia" de forma ambígua, pergunte se é eletricidade ou energia total.

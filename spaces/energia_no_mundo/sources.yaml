@@ -120,7 +120,7 @@ metric_views:
     - saldo de importação
   - column_name: EmissionsMtCO2e
     description:
-    - Emissões da eletricidade (Mt CO2e), soma dos países e anos filtrados
+    - Emissões de ciclo de vida da eletricidade (Mt CO2e), soma dos países e anos filtrados
     synonyms:
     - emissões
     - CO2 da eletricidade
@@ -200,7 +200,7 @@ metric_views:
     - percentual fóssil
   - column_name: CarbonIntensityGCO2PerKWh
     description:
-    - Gramas de CO2 equivalente por kWh gerado
+    - Gramas de CO2 equivalente por kWh gerado, contando o ciclo de vida de cada fonte
     synonyms:
     - intensidade de carbono
     - eletricidade mais suja

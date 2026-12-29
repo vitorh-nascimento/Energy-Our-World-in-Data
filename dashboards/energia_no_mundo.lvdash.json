@@ -293,7 +293,7 @@
                 "showTitle": true,
                 "title": "Carbono em 2024 (g CO2e por kWh)",
                 "showDescription": true,
-                "description": "Emissões divididas pela geração"
+                "description": "Emissões de ciclo de vida divididas pela geração"
               }
             }
           },
@@ -931,7 +931,7 @@
             "name": "fonte",
             "multilineTextboxSpec": {
               "lines": [
-                "Fonte: [Our World in Data](https://ourworldindata.org/datasets/energy/owid-energy) (CC BY 4.0), com dados de Ember e Energy Institute. O Kosovo fica fora porque não tem código ISO na fonte. Código: [GitHub](https://github.com/vitorh-nascimento/Energy-Our-World-in-Data).\n"
+                "Fonte: [Our World in Data](https://ourworldindata.org/datasets/energy/owid-energy) (CC BY 4.0), com dados de Ember e Energy Institute. Ficam fora o Kosovo e países que deixaram de existir, como a URSS, porque não têm código ISO na fonte. Código: [GitHub](https://github.com/vitorh-nascimento/Energy-Our-World-in-Data).\n"
               ]
             }
           },
@@ -1663,7 +1663,7 @@
             "name": "energia_fonte",
             "multilineTextboxSpec": {
               "lines": [
-                "Fonte: [Our World in Data](https://ourworldindata.org/datasets/energy/owid-energy) (CC BY 4.0), com dados de Ember e Energy Institute. O Kosovo fica fora porque não tem código ISO na fonte. Código: [GitHub](https://github.com/vitorh-nascimento/Energy-Our-World-in-Data).\n"
+                "Fonte: [Our World in Data](https://ourworldindata.org/datasets/energy/owid-energy) (CC BY 4.0), com dados de Ember e Energy Institute. Ficam fora o Kosovo e países que deixaram de existir, como a URSS, porque não têm código ISO na fonte. Código: [GitHub](https://github.com/vitorh-nascimento/Energy-Our-World-in-Data).\n"
               ]
             }
           },
