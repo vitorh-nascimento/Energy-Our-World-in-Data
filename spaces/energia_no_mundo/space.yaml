@@ -1,0 +1,16 @@
+name: energia_no_mundo
+title: Energia no mundo
+description: Perguntas em português sobre eletricidade e energia de 220 países, com os dados do Our World in Data.
+target_audience: Quem quer consultar os dados sem escrever SQL
+owner: Vitor Hugo Nascimento
+domains:
+  - Eletricidade
+  - Renováveis
+  - Emissões
+default_env: prod
+environments:
+  prod:
+    profile: DEFAULT
+    warehouse_id: "<SQL_WAREHOUSE_ID>"
+    catalog: our_world_in_data
+    schema: gold_layer

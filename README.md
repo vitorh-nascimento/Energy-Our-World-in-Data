@@ -1,75 +1,124 @@
-# Energy with Our World in Data
+# Energia no mundo
 
-Pipeline de dados no Databricks que organiza a base pública de energia do Our World in Data em camadas Bronze, Silver e Gold.
+[![CI](https://github.com/vitorh-nascimento/Energy-Our-World-in-Data/actions/workflows/ci.yml/badge.svg)](https://github.com/vitorh-nascimento/Energy-Our-World-in-Data/actions/workflows/ci.yml)
+
+Pipeline no Databricks que transforma a base pública de energia do Our World in Data em um modelo confiável, com dashboard e um Genie Space para perguntas em português.
+
+![Dashboard Energia no mundo: eletricidade gerada, parte renovável, carbono por kWh e evolução por fonte](docs/dashboard.png)
 
 ## Problema
 
-A base original é um único CSV com mais de 100 colunas, uma linha por local e ano. Ela mistura países com agregados (Europa, OCDE, grupos de renda), então uma soma simples conta o mesmo dado mais de uma vez.
+A base é um CSV com 130 colunas e uma linha por lugar e ano. "Lugar" pode ser o Brasil, a Europa, a OCDE ou o mundo inteiro, tudo na mesma coluna. Somar essa coluna conta o mesmo dado várias vezes:
 
-O projeto separa os países, define o tipo de cada coluna e monta um modelo com dimensão e fatos. Com ele dá para responder perguntas como: quanto da eletricidade de cada país vem de fontes renováveis?
+| Eletricidade gerada em 2024 | TWh |
+|---|---:|
+| Todas as linhas somadas | 248.902 |
+| Linha "World" | 30.930 |
+| Só países com código ISO | 30.813 |
 
-## Fonte dos dados
+O projeto separa os países dos agregados, define o tipo de cada coluna e confere o total a cada carga.
 
-- Base: [owid/energy-data](https://github.com/owid/energy-data), do Our World in Data.
-- Licença: o que o Our World in Data produz está sob [Creative Commons BY 4.0](https://creativecommons.org/licenses/by/4.0/), que exige citar a fonte e os autores. Os dados de terceiros incluídos na base (Ember, Energy Institute, EIA e outros) seguem a licença de cada um.
-- Autores da base: Pablo Rosado, Hannah Ritchie, Edouard Mathieu e Max Roser.
-- Situação: o repositório da fonte foi arquivado em 15/12/2026. O arquivo usado aqui continua disponível, mas os dados pararam em 27/04/2026. A [nova versão](https://ourworldindata.org/datasets/energy/owid-energy) mudou os nomes das colunas e a forma de medir energia primária.
+## Arquitetura
 
-## Camadas
+```mermaid
+flowchart LR
+    A[CSV do Our World in Data] --> B[Bronze<br/>texto original]
+    B --> C[Silver<br/>tipos e países com ISO]
+    C --> D[Gold<br/>dim_country e fact_energy]
+    D --> E{12 regras<br/>de qualidade}
+    E -->|falhou| X[Job termina com erro]
+    D --> F[Metric view<br/>energy_metrics]
+    F --> G[Dashboard]
+    F --> H[Genie Space]
+```
 
 | Camada | Tabela | Conteúdo |
 |---|---|---|
-| Bronze | `bronze_layer.energy` | CSV original, tudo como texto, com data, lote e origem da ingestão |
-| Silver | `silver_layer.country` | Países com código ISO |
-| Silver | `silver_layer.energy` | Colunas usadas na Gold, com tipo definido, só para países com código ISO |
-| Gold | `gold_layer.dim_country` | Dimensão de países |
-| Gold | `gold_layer.fact_energy` | Fatos: uma linha por país e ano, com geração por fonte, demanda, consumo de energia primária e emissões da eletricidade |
+| Bronze | `bronze_layer.energy` | CSV original como texto, com data, lote, origem e hash do arquivo |
+| Silver | `silver_layer.country` | Países com código ISO e nome em português |
+| Silver | `silver_layer.energy` | Colunas usadas na Gold, com tipo definido |
+| Gold | `gold_layer.dim_country` | Dimensão com 220 países |
+| Gold | `gold_layer.fact_energy` | Uma linha por país e ano: 17.480 linhas |
+| Gold | `gold_layer.energy_metrics` | Metric view com as medidas do dashboard e do Genie |
 
-Todas ficam no catálogo `our_world_in_data`. Locais sem código ISO na fonte ficam fora da Silver e da Gold. Isso inclui os agregados e também o Kosovo.
+Tudo fica no catálogo `our_world_in_data`. Job, dashboard e Genie Space são criados por um Databricks Asset Bundle ([databricks.yml](databricks.yml)).
 
-O notebook `3_3_Gold_Quality_Check` testa 8 regras, como país e ano repetidos, valores negativos e soma das fontes. Se alguma falhar, ele para com erro.
+## Decisões
 
-## Consulta final
+- **Contrato com a fonte.** Em 2026 o Our World in Data trocou os nomes das colunas. Antes de gravar, a Bronze confere se as colunas necessárias existem. Se faltar alguma, o job para e diz qual.
+- **Só grava o que mudou.** Cada linha tem um hash. Rodar o job de novo com o mesmo arquivo não altera a tabela de fatos.
+- **Chave por código ISO.** Se a fonte mudar o nome de um país, a linha é atualizada e a chave continua a mesma.
+- **Percentual é soma dividida por soma.** A tabela de fatos guarda só valores em TWh. A conta fica na metric view, uma vez só.
+- **O total é conferido.** Uma das 12 regras compara a soma dos países com a linha "World", de 2000 a 2024, com 1% de folga.
+- **Dados fora do bundle.** Catálogo e schemas são criados por um notebook. Assim, `databricks bundle destroy` remove job, dashboard e Genie, mas não apaga os dados.
 
-O notebook `3_4_Gold_Analysis_Renewables` calcula a parte renovável da eletricidade gerada em quatro países.
+## Genie Space
 
-![Parte da eletricidade gerada por fontes renováveis no Brasil, Alemanha, China e Estados Unidos, de 2000 a 2025](docs/renovaveis_por_pais.png)
+As fontes, instruções e perguntas de teste ficam em [spaces/energia_no_mundo](spaces/energia_no_mundo), em YAML. O [GenieOps](https://github.com/vitorh-nascimento/databricks-genie-ops) valida esses arquivos e gera o JSON que o bundle publica.
 
-Gráfico gerado pelo próprio notebook em um Spark local, com o arquivo público de 27/04/2026.
+São 20 perguntas de teste, cada uma com o SQL esperado. Elas cobrem os erros mais prováveis: total mundial, ano incompleto, nome em português, percentual de um grupo de países e energia total em vez de eletricidade.
+
+Em 29/12/2026 o Genie publicado respondeu às 20 perguntas e, depois, a uma versão de cada uma com outras palavras:
+
+| Critério | Perguntas originais | Com outras palavras |
+|---|---:|---:|
+| Valores iguais aos do SQL esperado | 20 de 20 | 19 de 20 |
+| Comparação estrita do GenieOps | 10 de 20 | 13 de 20 |
+
+A comparação estrita reprova a resposta que traz uma coluna a mais, como o país ou o ano. Na primeira rodada, ela também reprovou três respostas por causa dos nomes de coluna do gabarito, corrigidos antes da segunda. Por isso os valores foram conferidos à parte, com um script que aceita colunas extras.
+
+O único erro real foi em "Top 5 em emissões da eletricidade em 2024": o Genie gerou um SQL inválido e não respondeu. A mesma pergunta, na forma original, foi respondida corretamente.
 
 ## Como executar
 
-Você precisa de um workspace Databricks com Unity Catalog, permissão para criar catálogo e acesso à internet para baixar o CSV.
+Você precisa de um workspace Databricks com Unity Catalog, permissão para criar catálogo e o [Databricks CLI](https://docs.databricks.com/dev-tools/cli/install.html) autenticado.
 
-1. No Databricks, crie uma Git folder com este repositório na sua pasta de usuário, mantendo o nome `Energy-Our-World-in-Data`.
-2. Rode os notebooks nesta ordem:
-   1. `Notebooks/0_Structure/0_1_CreatingCatalog`
-   2. `Notebooks/1_Bronze/1_1_Bronze_Insert_Energy`
-   3. `Notebooks/2_Silver/2_2_Silver_Tranform_Country`
-   4. `Notebooks/2_Silver/2_3_Silver_Transform_Energy`
-   5. `Notebooks/3_Gold/3_1_Gold_Dimension_Country`
-   6. `Notebooks/3_Gold/3_2_Gold_Fact_Energy`
-   7. `Notebooks/3_Gold/3_3_Gold_Quality_Check`
-   8. `Notebooks/3_Gold/3_4_Gold_Analysis_Renewables`
+```bash
+databricks bundle deploy --select jobs.etl_energia
+databricks bundle run etl_energia
+databricks bundle deploy
+```
 
-O notebook `2_1_Silver_Filtered_and_Cleaned_Energy` é a exploração inicial e não faz parte da execução.
+Na primeira vez, a ordem importa: o Databricks só cria o Genie Space se a metric view já existir, e quem cria a metric view é o job. Depois disso, basta `databricks bundle deploy`.
 
-### Jobs
+O bundle procura um SQL warehouse chamado `Serverless Starter Warehouse`, o nome usado no Free Edition. Para usar outro, acrescente `--var warehouse_id=<ID>` aos comandos de deploy.
 
-A pasta `Jobs` tem a definição dos jobs, um por camada, e `Job_ETL_Energy`, que chama os três em sequência. Os `job_id` são do workspace do autor. Em outro workspace, troque `w.jobs.reset(...)` por `w.jobs.create(...)` (a linha comentada no fim de cada arquivo) e coloque os IDs novos em `Job_ETL_Energy.py`.
+O job tem um agendamento mensal, criado pausado.
 
-## O que já foi testado
+Para alterar o Genie Space, edite os arquivos YAML e gere o JSON de novo:
 
-Em 26/12/2026, os 8 notebooks da lista acima rodaram em sequência no Databricks, em computação serverless, com o arquivo público de 27/04/2026.
+```bash
+pip install -r requirements-dev.txt
+genieops lint energia_no_mundo --env prod --strict
+genieops compile energia_no_mundo --env prod -o spaces/energia_no_mundo/energia_no_mundo.geniespace.json
+```
 
-- A tabela de fatos ficou com 17.265 linhas de 220 países. A quantidade de valores preenchidos e a soma de cada coluna são iguais às do CSV original.
-- As 8 regras de qualidade passaram. Em um teste local, com uma amostra e erros provocados, a checagem acusou todos eles.
-- As tarefas dos três jobs por camada também rodaram, como execução avulsa. Os dados da Gold não mudaram ao rodar de novo.
+## Testes
 
-O job `ETL_Energy`, que chama os três em sequência, ainda não foi executado nesta versão.
+```bash
+ruff check .
+pytest
+```
 
-## O que falta
+Os testes rodam as regras de qualidade no DuckDB, sem precisar do Databricks. Para cada regra, um erro é provocado e o teste confirma que ela acusa. O CI faz isso em todo pull request, valida o Genie Space e confere se o JSON está em dia com os arquivos YAML.
 
-- Criar os jobs e executar `ETL_Energy` de ponta a ponta.
-- Migrar para a nova versão da base do Our World in Data.
-- Montar um dashboard sobre a camada Gold.
+## O que foi conferido no Databricks
+
+Em 29/12/2026, em computação serverless:
+
+- O job rodou de ponta a ponta e as 12 regras passaram.
+- As 16 colunas numéricas da tabela de fatos têm a mesma quantidade de valores e a mesma soma do CSV original.
+- Em uma nova execução com o mesmo arquivo, o `MERGE` leu 17.480 linhas e não alterou nenhuma.
+- Com os dados da China duplicados em uma consulta de teste, as regras acusaram o erro.
+
+## Limites
+
+- **A checagem avisa, mas não desfaz a carga.** As regras rodam depois do `MERGE`. Se uma falhar, o job termina com erro, mas o dashboard e o Genie já leem os dados novos. Para voltar, use o histórico do Delta (`RESTORE TABLE`).
+- **2025 está incompleto.** Só 90 países têm dado de geração. Para ranking e total mundial, o dashboard e o Genie usam 2024, com 196 países.
+- **O Kosovo fica fora**, porque não tem código ISO na fonte.
+- **Antes de 2000 os dados são parciais.** Só 81 países têm geração informada, e em cerca de 200 linhas o total não bate com a soma das fontes. O dashboard começa em 2000.
+- **Energia total não é comparável com versões antigas da base.** A fonte trocou "energia primária" por "oferta total de energia", com outro método de cálculo.
+
+## Fonte dos dados
+
+[Our World in Data, Energy](https://ourworldindata.org/datasets/energy/owid-energy), sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Autores: Pablo Rosado, Hannah Ritchie, Edouard Mathieu e Max Roser. Os dados de terceiros incluídos na base, como Ember e Energy Institute, seguem a licença de cada um.

@@ -1,0 +1,7 @@
+duckdb>=1.4,<2
+pytest>=8,<10
+pyyaml>=6,<7
+ruff>=0.14,<1
+sqlglot>=27,<31
+# Valida e compila o Genie Space. Commit fixo para o CI não mudar sozinho.
+databricks-genie-ops @ git+https://github.com/vitorh-nascimento/databricks-genie-ops@b01e025e63821769cb93eebb6c8f74f60697816b

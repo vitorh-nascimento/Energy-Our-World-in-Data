@@ -1,0 +1,25 @@
+# Tudo o que o projeto cria no Databricks: job, dashboard e Genie Space.
+# Catálogo, schemas e volume ficam no notebook 0_1. Fora do bundle, um "bundle destroy" não apaga os dados.
+bundle:
+  name: energia_no_mundo
+
+include:
+  - resources/*.yml
+
+sync:
+  exclude:
+    - tests/**
+    - docs/**
+    - .github/**
+
+variables:
+  warehouse_id:
+    description: SQL warehouse usado pelo dashboard e pelo Genie. O nome é o do Databricks Free Edition.
+    lookup:
+      warehouse: Serverless Starter Warehouse
+
+targets:
+  prod:
+    default: true
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}

@@ -1,0 +1,45 @@
+resources:
+  jobs:
+    etl_energia:
+      name: ETL_Energy
+      description: Baixa a base do Our World in Data e atualiza bronze, silver e gold. Para se uma regra de qualidade falhar.
+      max_concurrent_runs: 1
+      # Agendamento pausado: a fonte muda poucas vezes por ano.
+      schedule:
+        quartz_cron_expression: "0 0 6 1 * ?"
+        timezone_id: America/Sao_Paulo
+        pause_status: PAUSED
+      tasks:
+        - task_key: create_catalog
+          notebook_task:
+            notebook_path: ../Notebooks/0_Structure/0_1_CreatingCatalog.py
+        - task_key: bronze_energy
+          depends_on: [{task_key: create_catalog}]
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          notebook_task:
+            notebook_path: ../Notebooks/1_Bronze/1_1_Bronze_Insert_Energy.py
+        - task_key: silver_country
+          depends_on: [{task_key: bronze_energy}]
+          notebook_task:
+            notebook_path: ../Notebooks/2_Silver/2_1_Silver_Transform_Country.py
+        - task_key: silver_energy
+          depends_on: [{task_key: bronze_energy}]
+          notebook_task:
+            notebook_path: ../Notebooks/2_Silver/2_2_Silver_Transform_Energy.py
+        - task_key: gold_dim_country
+          depends_on: [{task_key: silver_country}]
+          notebook_task:
+            notebook_path: ../Notebooks/3_Gold/3_1_Gold_Dimension_Country.py
+        - task_key: gold_fact_energy
+          depends_on: [{task_key: gold_dim_country}, {task_key: silver_energy}]
+          notebook_task:
+            notebook_path: ../Notebooks/3_Gold/3_2_Gold_Fact_Energy.py
+        - task_key: gold_quality_check
+          depends_on: [{task_key: gold_fact_energy}]
+          notebook_task:
+            notebook_path: ../Notebooks/3_Gold/3_3_Gold_Quality_Check.py
+        - task_key: gold_metric_view
+          depends_on: [{task_key: gold_quality_check}]
+          notebook_task:
+            notebook_path: ../Notebooks/3_Gold/3_4_Gold_Metric_View.py
