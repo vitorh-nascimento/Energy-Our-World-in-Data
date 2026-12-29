@@ -37,6 +37,11 @@ def test_dashboard_and_genie_use_existing_measures():
         assert used <= MEASURES, f"{path.name}: {used - MEASURES}"
 
 
+def test_every_measure_has_a_genie_question():
+    benchmarks = (ROOT / "spaces/energia_no_mundo/benchmarks.yaml").read_text(encoding="utf-8")
+    assert MEASURES - set(re.findall(r"MEASURE\((\w+)\)", benchmarks)) == set()
+
+
 def test_no_private_data_in_the_repository():
     for path in [ROOT / "databricks.yml", *ROOT.glob("resources/*"), *ROOT.glob("dashboards/*"), *ROOT.glob("spaces/*/*")]:
         if path.is_file():

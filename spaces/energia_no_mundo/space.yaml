@@ -5,6 +5,7 @@ target_audience: Quem quer consultar os dados sem escrever SQL
 owner: Vitor Hugo Nascimento
 domains:
   - Eletricidade
+  - Energia total
   - Renováveis
   - Emissões
 default_env: prod

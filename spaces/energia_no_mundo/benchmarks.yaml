@@ -279,3 +279,299 @@ questions:
   tags:
   - total_mundial
   mode: chat
+- id: bmk_21
+  question: Quanta eletricidade o Brasil gerou com bioenergia em 2024?
+  paraphrases:
+  - Qual foi a geração elétrica brasileira com biomassa em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(BioenergyTWh), 1) AS BioenergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Brasil' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - BioenergyTWh
+  domain: Renováveis
+  difficulty: easy
+  tags:
+  - bioenergia
+  mode: chat
+- id: bmk_22
+  question: Quanta eletricidade a Islândia gerou com biomassa em 2024?
+  paraphrases:
+  - A Islândia gerou quantos TWh com bioenergia em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(BioenergyTWh), 1) AS BioenergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Islândia' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - BioenergyTWh
+  domain: Renováveis
+  difficulty: medium
+  tags:
+  - bioenergia
+  mode: chat
+- id: bmk_23
+  question: Qual foi a parte renovável da energia total do Brasil em 2024?
+  paraphrases:
+  - Em 2024, quantos por cento da oferta total de energia do Brasil veio de renováveis?
+  ground_truth_sql: SELECT ROUND(MEASURE(RenewablesEnergySharePct), 1) AS RenewablesEnergySharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Brasil' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - RenewablesEnergySharePct
+  domain: Energia total
+  difficulty: medium
+  tags:
+  - energia_total
+  mode: chat
+- id: bmk_24
+  question: Qual foi a parte fóssil da energia total do mundo em 2024?
+  paraphrases:
+  - Quantos por cento da oferta total de energia mundial foi fóssil em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(FossilEnergySharePct), 1) AS FossilEnergySharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - FossilEnergySharePct
+  domain: Energia total
+  difficulty: medium
+  tags:
+  - energia_total
+  mode: chat
+- id: bmk_25
+  question: Quantos TWh de petróleo os Estados Unidos consumiram em 2024?
+  paraphrases:
+  - Qual foi o consumo de petróleo dos Estados Unidos em 2024, em TWh?
+  ground_truth_sql: SELECT ROUND(MEASURE(OilEnergyTWh), 1) AS OilEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Estados Unidos' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - OilEnergyTWh
+  domain: Energia total
+  difficulty: medium
+  tags:
+  - energia_total
+  mode: chat
+- id: bmk_26
+  question: Quantos TWh de eletricidade renovável a Índia gerou em 2024?
+  paraphrases:
+  - Qual foi a geração elétrica renovável indiana em 2024, em TWh?
+  ground_truth_sql: SELECT ROUND(MEASURE(RenewablesTWh), 1) AS RenewablesTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Índia' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - RenewablesTWh
+  domain: Renováveis
+  difficulty: easy
+  tags:
+  - nome_pt
+  mode: chat
+- id: bmk_27
+  question: Quanta eletricidade a Austrália gerou com combustíveis fósseis em 2024?
+  paraphrases:
+  - Qual foi a geração elétrica fóssil australiana em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(FossilTWh), 1) AS FossilTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Austrália' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - FossilTWh
+  domain: Eletricidade
+  difficulty: easy
+  tags:
+  - nome_pt
+  mode: chat
+- id: bmk_28
+  question: Quais 5 países mais geraram energia hidrelétrica em 2024?
+  paraphrases:
+  - Top 5 em geração hidrelétrica em 2024
+  ground_truth_sql: SELECT CountryPT, ROUND(MEASURE(HydroTWh), 1) AS HydroTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT HAVING MEASURE(HydroTWh) IS NOT NULL ORDER BY HydroTWh DESC LIMIT 5
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - HydroTWh
+  domain: Renováveis
+  difficulty: medium
+  tags:
+  - ranking
+  mode: chat
+- id: bmk_29
+  question: Quanta eletricidade a Indonésia gerou com outras renováveis, sem contar hidro, solar e eólica, em 2024?
+  paraphrases:
+  - Em 2024, qual foi a geração elétrica da Indonésia com bioenergia e geotérmica somadas?
+  ground_truth_sql: SELECT ROUND(MEASURE(OtherRenewablesTWh), 1) AS OtherRenewablesTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Indonésia' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - OtherRenewablesTWh
+  domain: Renováveis
+  difficulty: medium
+  tags:
+  - bioenergia
+  mode: chat
+- id: bmk_30
+  question: Quanta eletricidade geotérmica a Islândia gerou em 2024?
+  paraphrases:
+  - Qual foi a geração geotérmica islandesa em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(GeothermalAndOtherTWh), 1) AS GeothermalAndOtherTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Islândia' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - GeothermalAndOtherTWh
+  domain: Renováveis
+  difficulty: medium
+  tags:
+  - bioenergia
+  mode: chat
+- id: bmk_31
+  question: Quanta eletricidade o Japão gerou com gás em 2024?
+  paraphrases:
+  - Qual foi a geração elétrica a gás do Japão em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(GasTWh), 1) AS GasTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Japão' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - GasTWh
+  domain: Eletricidade
+  difficulty: medium
+  tags:
+  - eletricidade_ou_total
+  mode: chat
+- id: bmk_32
+  question: Quanta eletricidade a Arábia Saudita gerou com óleo em 2024?
+  paraphrases:
+  - Qual foi a geração elétrica a óleo da Arábia Saudita em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(OilTWh), 1) AS OilTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Arábia Saudita' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - OilTWh
+  domain: Eletricidade
+  difficulty: medium
+  tags:
+  - eletricidade_ou_total
+  mode: chat
+- id: bmk_33
+  question: Quantos TWh de renováveis há na oferta total de energia do Brasil em 2024?
+  paraphrases:
+  - Em 2024, quanto da oferta total de energia do Brasil foi renovável, em TWh?
+  ground_truth_sql: SELECT ROUND(MEASURE(RenewablesEnergyTWh), 1) AS RenewablesEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Brasil' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - RenewablesEnergyTWh
+  domain: Energia total
+  difficulty: medium
+  tags:
+  - energia_total
+  mode: chat
+- id: bmk_34
+  question: Quantos TWh de combustíveis fósseis há na oferta total de energia da Índia em 2024?
+  paraphrases:
+  - Em 2024, quanto da oferta total de energia da Índia foi fóssil, em TWh?
+  ground_truth_sql: SELECT ROUND(MEASURE(FossilEnergyTWh), 1) AS FossilEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Índia' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - FossilEnergyTWh
+  domain: Energia total
+  difficulty: medium
+  tags:
+  - energia_total
+  mode: chat
+- id: bmk_35
+  question: Qual foi o consumo total de carvão da China em 2024, em TWh, incluindo o uso fora da eletricidade?
+  paraphrases:
+  - Quantos TWh de carvão há na oferta total de energia da China em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(CoalEnergyTWh), 1) AS CoalEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'China' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - CoalEnergyTWh
+  domain: Energia total
+  difficulty: medium
+  tags:
+  - eletricidade_ou_total
+  mode: chat
+- id: bmk_36
+  question: Qual foi o consumo de gás natural da Rússia em 2024, em TWh?
+  paraphrases:
+  - Quantos TWh de gás há na oferta total de energia da Rússia em 2024?
+  ground_truth_sql: SELECT ROUND(MEASURE(GasEnergyTWh), 1) AS GasEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Rússia' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - GasEnergyTWh
+  domain: Energia total
+  difficulty: medium
+  tags:
+  - eletricidade_ou_total
+  mode: chat
+- id: bmk_37
+  question: Quantos TWh de nuclear há na oferta total de energia da França em 2024?
+  paraphrases:
+  - Na energia total da França em 2024, quantos TWh vieram da nuclear?
+  ground_truth_sql: SELECT ROUND(MEASURE(NuclearEnergyTWh), 1) AS NuclearEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'França' AND Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - NuclearEnergyTWh
+  domain: Energia total
+  difficulty: medium
+  tags:
+  - eletricidade_ou_total
+  mode: chat
+- id: bmk_38
+  question: Quais 3 países mais usaram biocombustíveis em 2024?
+  paraphrases:
+  - Top 3 em biocombustíveis em 2024
+  ground_truth_sql: SELECT CountryPT, ROUND(MEASURE(BiofuelsEnergyTWh), 1) AS BiofuelsEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT HAVING MEASURE(BiofuelsEnergyTWh) IS NOT NULL ORDER BY BiofuelsEnergyTWh DESC LIMIT 3
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - BiofuelsEnergyTWh
+  domain: Energia total
+  difficulty: medium
+  tags:
+  - ranking
+  mode: chat
+- id: bmk_39
+  question: Quantos países têm a energia total detalhada por fonte em 2024?
+  paraphrases:
+  - Em 2024, para quantos países existe a divisão da energia total por fonte?
+  ground_truth_sql: SELECT MEASURE(CountriesWithEnergyMix) AS CountriesWithEnergyMix FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - CountriesWithEnergyMix
+  domain: Energia total
+  difficulty: easy
+  tags:
+  - cobertura
+  mode: chat
+- id: bmk_40
+  question: Entre os países com oferta total de energia acima de 1.000 TWh em 2024, quais 5 têm a maior parte renovável da energia total?
+  paraphrases:
+  - Dos países com mais de 1.000 TWh de oferta total de energia em 2024, liste os 5 com maior percentual renovável na energia total.
+  ground_truth_sql: WITH paises AS (SELECT CountryPT, MEASURE(TotalEnergySupplyTWh) AS TotalEnergySupplyTWh, MEASURE(RenewablesEnergySharePct) AS Parte FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT) SELECT CountryPT, ROUND(Parte, 1) AS RenewablesEnergySharePct FROM paises WHERE TotalEnergySupplyTWh > 1000 AND Parte IS NOT NULL ORDER BY Parte DESC LIMIT 5
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - RenewablesEnergySharePct
+  - TotalEnergySupplyTWh
+  domain: Energia total
+  difficulty: hard
+  tags:
+  - ranking_com_filtro
+  mode: chat
+- id: bmk_41
+  question: Compare a parte renovável da eletricidade e a da energia total da Alemanha, por ano, de 2020 a 2024.
+  paraphrases:
+  - Na Alemanha, de 2020 a 2024, quais foram, a cada ano, os percentuais renováveis da eletricidade e da energia total?
+  ground_truth_sql: SELECT Year, ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct, ROUND(MEASURE(RenewablesEnergySharePct), 1) AS RenewablesEnergySharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Alemanha' AND Year BETWEEN 2020 AND 2024 GROUP BY Year ORDER BY Year
+  expected_tables:
+  - energy_metrics
+  required_clauses:
+  - RenewablesSharePct
+  - RenewablesEnergySharePct
+  domain: Energia total
+  difficulty: hard
+  tags:
+  - eletricidade_ou_total
+  mode: chat

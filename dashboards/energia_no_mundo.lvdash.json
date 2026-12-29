@@ -28,9 +28,9 @@
       "name": "world_mix",
       "displayName": "Mundo por fonte",
       "queryLines": [
-        "SELECT Year AS Ano, stack(8, 'Hidrelétrica', HydroTWh, 'Solar', SolarTWh, 'Eólica', WindTWh, 'Outras renováveis', OtherRenewablesTWh, 'Nuclear', NuclearTWh, 'Gás', GasTWh, 'Óleo', OilTWh, 'Carvão', CoalTWh) AS (Fonte, TWh)\n",
+        "SELECT Year AS Ano, stack(9, 'Hidrelétrica', HydroTWh, 'Solar', SolarTWh, 'Eólica', WindTWh, 'Bioenergia', BioenergyTWh, 'Geotérmica e outras', GeothermalAndOtherTWh, 'Nuclear', NuclearTWh, 'Gás', GasTWh, 'Óleo', OilTWh, 'Carvão', CoalTWh) AS (Fonte, TWh)\n",
         "FROM (\n",
-        "  SELECT Year, MEASURE(HydroTWh) AS HydroTWh, MEASURE(SolarTWh) AS SolarTWh, MEASURE(WindTWh) AS WindTWh, MEASURE(OtherRenewablesTWh) AS OtherRenewablesTWh, MEASURE(NuclearTWh) AS NuclearTWh, MEASURE(GasTWh) AS GasTWh, MEASURE(OilTWh) AS OilTWh, MEASURE(CoalTWh) AS CoalTWh\n",
+        "  SELECT Year, MEASURE(HydroTWh) AS HydroTWh, MEASURE(SolarTWh) AS SolarTWh, MEASURE(WindTWh) AS WindTWh, MEASURE(BioenergyTWh) AS BioenergyTWh, MEASURE(GeothermalAndOtherTWh) AS GeothermalAndOtherTWh, MEASURE(NuclearTWh) AS NuclearTWh, MEASURE(GasTWh) AS GasTWh, MEASURE(OilTWh) AS OilTWh, MEASURE(CoalTWh) AS CoalTWh\n",
         "  FROM our_world_in_data.gold_layer.energy_metrics\n",
         "  WHERE Year BETWEEN 2000 AND 2024\n",
         "  GROUP BY ALL\n",
@@ -63,6 +63,70 @@
         "GROUP BY ALL\n",
         "HAVING MEASURE(GenerationTWh) > 0\n"
       ]
+    },
+    {
+      "name": "energy_2024",
+      "displayName": "Energia total em 2024",
+      "queryLines": [
+        "SELECT MEASURE(TotalEnergySupplyTWh) AS EnergiaTWh, MEASURE(RenewablesEnergySharePct) / 100 AS ParteRenovavel, MEASURE(FossilEnergySharePct) / 100 AS ParteFossil\n",
+        "FROM our_world_in_data.gold_layer.energy_metrics\n",
+        "WHERE Year = 2024\n"
+      ]
+    },
+    {
+      "name": "energy_vs_electricity",
+      "displayName": "Renovável na energia e na eletricidade",
+      "queryLines": [
+        "SELECT Year AS Ano, stack(2, 'Eletricidade', Eletricidade, 'Energia total', Energia) AS (Tipo, Parte)\n",
+        "FROM (\n",
+        "  SELECT Year, MEASURE(RenewablesSharePct) / 100 AS Eletricidade, MEASURE(RenewablesEnergySharePct) / 100 AS Energia\n",
+        "  FROM our_world_in_data.gold_layer.energy_metrics\n",
+        "  WHERE Year BETWEEN 2000 AND 2024\n",
+        "  GROUP BY ALL\n",
+        ")\n"
+      ]
+    },
+    {
+      "name": "energy_mix",
+      "displayName": "Energia total por fonte",
+      "queryLines": [
+        "SELECT Year AS Ano, stack(5, 'Renováveis', Renovaveis, 'Nuclear', Nuclear, 'Gás', Gas, 'Petróleo', Petroleo, 'Carvão', Carvao) AS (Fonte, TWh)\n",
+        "FROM (\n",
+        "  SELECT Year, MEASURE(RenewablesEnergyTWh) AS Renovaveis, MEASURE(NuclearEnergyTWh) AS Nuclear, MEASURE(GasEnergyTWh) AS Gas, MEASURE(OilEnergyTWh) AS Petroleo, MEASURE(CoalEnergyTWh) AS Carvao\n",
+        "  FROM our_world_in_data.gold_layer.energy_metrics\n",
+        "  WHERE Year BETWEEN 2000 AND 2024\n",
+        "  GROUP BY ALL\n",
+        ")\n"
+      ]
+    },
+    {
+      "name": "energy_rank",
+      "displayName": "Maiores consumidores em 2024",
+      "queryLines": [
+        "SELECT Pais, stack(2, 'Eletricidade', Eletricidade, 'Energia total', Energia) AS (Tipo, Parte)\n",
+        "FROM (\n",
+        "  SELECT * FROM (\n",
+        "    SELECT CountryPT AS Pais, MEASURE(TotalEnergySupplyTWh) AS TWh, MEASURE(RenewablesSharePct) / 100 AS Eletricidade, MEASURE(RenewablesEnergySharePct) / 100 AS Energia\n",
+        "    FROM our_world_in_data.gold_layer.energy_metrics\n",
+        "    WHERE Year = 2024\n",
+        "    GROUP BY ALL\n",
+        "  )\n",
+        "  WHERE Energia IS NOT NULL\n",
+        "  ORDER BY TWh DESC\n",
+        "  LIMIT 15\n",
+        ")\n"
+      ]
+    },
+    {
+      "name": "energy_country",
+      "displayName": "Energia total por país e ano",
+      "queryLines": [
+        "SELECT CountryPT AS Pais, Year AS Ano, MEASURE(RenewablesEnergySharePct) / 100 AS ParteRenovavel, MEASURE(FossilEnergySharePct) / 100 AS ParteFossil\n",
+        "FROM our_world_in_data.gold_layer.energy_metrics\n",
+        "WHERE Year >= 2000\n",
+        "GROUP BY ALL\n",
+        "HAVING MEASURE(RenewablesEnergySharePct) IS NOT NULL\n"
+      ]
     }
   ],
   "pages": [
@@ -76,7 +140,7 @@
             "multilineTextboxSpec": {
               "lines": [
                 "# Energia no mundo\n",
-                "De onde vem a eletricidade de cada país. Soma de países com código ISO, sem agregados como Europa ou OCDE.\n"
+                "De onde vem a eletricidade de cada país. Soma de países com código ISO, sem agregados como Europa ou OCDE. A segunda página trata da energia total, com transporte e calor.\n"
               ]
             }
           },
@@ -397,8 +461,12 @@
                         "color": "#5fae8b"
                       },
                       {
-                        "value": "Outras renováveis",
+                        "value": "Bioenergia",
                         "color": "#8a9a3b"
+                      },
+                      {
+                        "value": "Geotérmica e outras",
+                        "color": "#c77fa0"
                       },
                       {
                         "value": "Nuclear",
@@ -870,6 +938,741 @@
           "position": {
             "x": 0,
             "y": 32,
+            "width": 6,
+            "height": 1
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "energia_total",
+      "displayName": "Energia total",
+      "layout": [
+        {
+          "widget": {
+            "name": "energia_titulo",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Energia total\n",
+                "Eletricidade, transporte e calor. A fonte detalha a energia por fonte para cerca de 80 países, que somam 97% da energia total em 2024.\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_energia",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "energy_2024",
+                  "fields": [
+                    {
+                      "name": "EnergiaTWh",
+                      "expression": "`EnergiaTWh`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "EnergiaTWh",
+                  "displayName": "Oferta total de energia em 2024 (TWh)",
+                  "format": {
+                    "type": "number",
+                    "abbreviation": {
+                      "type": "none"
+                    },
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Oferta total de energia em 2024 (TWh)",
+                "showDescription": true,
+                "description": "Soma dos 218 países com dado"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_energia_renovavel",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "energy_2024",
+                  "fields": [
+                    {
+                      "name": "ParteRenovavel",
+                      "expression": "`ParteRenovavel`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "ParteRenovavel",
+                  "displayName": "Parte renovável da energia em 2024",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Parte renovável da energia em 2024",
+                "showDescription": true,
+                "description": "79 países com dado"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_energia_fossil",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "energy_2024",
+                  "fields": [
+                    {
+                      "name": "ParteFossil",
+                      "expression": "`ParteFossil`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "ParteFossil",
+                  "displayName": "Parte fóssil da energia em 2024",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Parte fóssil da energia em 2024",
+                "showDescription": true,
+                "description": "Carvão, petróleo e gás. 74 países com dado"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "energia_vs_eletricidade",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "energy_vs_electricity",
+                  "fields": [
+                    {
+                      "name": "Ano",
+                      "expression": "`Ano`"
+                    },
+                    {
+                      "name": "sum(Parte)",
+                      "expression": "SUM(`Parte`)"
+                    },
+                    {
+                      "name": "Tipo",
+                      "expression": "`Tipo`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "Ano",
+                  "displayName": "Ano",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Parte)",
+                  "displayName": "Parte renovável",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "Tipo",
+                  "displayName": "Tipo",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Eletricidade",
+                        "color": "#e0a526"
+                      },
+                      {
+                        "value": "Energia total",
+                        "color": "#3f7fb5"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Parte renovável: eletricidade e energia total",
+                "showDescription": true,
+                "description": "Mundo, de 2000 a 2024"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "energia_fontes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "energy_mix",
+                  "fields": [
+                    {
+                      "name": "Ano",
+                      "expression": "`Ano`"
+                    },
+                    {
+                      "name": "sum(TWh)",
+                      "expression": "SUM(`TWh`)"
+                    },
+                    {
+                      "name": "Fonte",
+                      "expression": "`Fonte`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "area",
+              "encodings": {
+                "x": {
+                  "fieldName": "Ano",
+                  "displayName": "Ano",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(TWh)",
+                  "displayName": "TWh",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number",
+                    "abbreviation": {
+                      "type": "none"
+                    },
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "Fonte",
+                  "displayName": "Fonte",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Renováveis",
+                        "color": "#5fae8b"
+                      },
+                      {
+                        "value": "Nuclear",
+                        "color": "#8d6cab"
+                      },
+                      {
+                        "value": "Gás",
+                        "color": "#d3a27f"
+                      },
+                      {
+                        "value": "Petróleo",
+                        "color": "#a2583d"
+                      },
+                      {
+                        "value": "Carvão",
+                        "color": "#8b8f98"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Energia total por fonte",
+                "showDescription": true,
+                "description": "TWh, de 2000 a 2024. Só os países com dado por fonte"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 5,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "energia_ranking",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "energy_rank",
+                  "fields": [
+                    {
+                      "name": "Pais",
+                      "expression": "`Pais`"
+                    },
+                    {
+                      "name": "sum(Parte)",
+                      "expression": "SUM(`Parte`)"
+                    },
+                    {
+                      "name": "Tipo",
+                      "expression": "`Tipo`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "y": {
+                  "fieldName": "Pais",
+                  "displayName": "País",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "x": {
+                  "fieldName": "sum(Parte)",
+                  "displayName": "Parte renovável",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "color": {
+                  "fieldName": "Tipo",
+                  "displayName": "Tipo",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Eletricidade",
+                        "color": "#e0a526"
+                      },
+                      {
+                        "value": "Energia total",
+                        "color": "#3f7fb5"
+                      }
+                    ]
+                  }
+                }
+              },
+              "mark": {
+                "layout": "group"
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Parte renovável dos 15 maiores consumidores de energia",
+                "showDescription": true,
+                "description": "2024, na eletricidade e na energia total"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 6,
+            "height": 12
+          }
+        },
+        {
+          "widget": {
+            "name": "energia_comparar",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Compare países\n",
+                "Escolha um ou mais países. Só aparecem os que têm energia detalhada por fonte.\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 24,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "energia_filtro_pais",
+            "queries": [
+              {
+                "name": "filtro",
+                "query": {
+                  "datasetName": "energy_country",
+                  "fields": [
+                    {
+                      "name": "Pais",
+                      "expression": "`Pais`"
+                    },
+                    {
+                      "name": "Pais_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Pais",
+                    "displayName": "País",
+                    "queryName": "filtro"
+                  }
+                ]
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "Brasil"
+                      },
+                      {
+                        "value": "Alemanha"
+                      },
+                      {
+                        "value": "China"
+                      },
+                      {
+                        "value": "Estados Unidos"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "País"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 24,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "energia_pais_renovavel",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "energy_country",
+                  "fields": [
+                    {
+                      "name": "Ano",
+                      "expression": "`Ano`"
+                    },
+                    {
+                      "name": "sum(ParteRenovavel)",
+                      "expression": "SUM(`ParteRenovavel`)"
+                    },
+                    {
+                      "name": "Pais",
+                      "expression": "`Pais`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "Ano",
+                  "displayName": "Ano",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(ParteRenovavel)",
+                  "displayName": "Parte renovável",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "Pais",
+                  "displayName": "País",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Brasil",
+                        "color": "#5fae8b"
+                      },
+                      {
+                        "value": "Alemanha",
+                        "color": "#c4552d"
+                      },
+                      {
+                        "value": "China",
+                        "color": "#e0a526"
+                      },
+                      {
+                        "value": "Estados Unidos",
+                        "color": "#3f7fb5"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Parte renovável da energia total",
+                "showDescription": true,
+                "description": "De 2000 em diante"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 26,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "energia_pais_fossil",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "energy_country",
+                  "fields": [
+                    {
+                      "name": "Ano",
+                      "expression": "`Ano`"
+                    },
+                    {
+                      "name": "sum(ParteFossil)",
+                      "expression": "SUM(`ParteFossil`)"
+                    },
+                    {
+                      "name": "Pais",
+                      "expression": "`Pais`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "Ano",
+                  "displayName": "Ano",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(ParteFossil)",
+                  "displayName": "Parte fóssil",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "Pais",
+                  "displayName": "País",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Brasil",
+                        "color": "#5fae8b"
+                      },
+                      {
+                        "value": "Alemanha",
+                        "color": "#c4552d"
+                      },
+                      {
+                        "value": "China",
+                        "color": "#e0a526"
+                      },
+                      {
+                        "value": "Estados Unidos",
+                        "color": "#3f7fb5"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Parte fóssil da energia total",
+                "showDescription": true,
+                "description": "De 2000 em diante"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 26,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "energia_fonte",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Fonte: [Our World in Data](https://ourworldindata.org/datasets/energy/owid-energy) (CC BY 4.0), com dados de Ember e Energy Institute. O Kosovo fica fora porque não tem código ISO na fonte. Código: [GitHub](https://github.com/vitorh-nascimento/Energy-Our-World-in-Data).\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 34,
             "width": 6,
             "height": 1
           }

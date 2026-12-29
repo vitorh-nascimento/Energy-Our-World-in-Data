@@ -23,6 +23,15 @@ columns = {
     "FossilElectricityTWh": ("DOUBLE", "Eletricidade de carvão, gás e óleo, em TWh"),
     "RenewablesElectricityTWh": ("DOUBLE", "Eletricidade renovável: hidro, solar, eólica e outras, em TWh"),
     "ElectricityEmissionsMtCO2e": ("DOUBLE", "Emissões da geração de eletricidade, em milhões de toneladas de CO2 equivalente"),
+    "BioenergyElectricityTWh": ("DOUBLE", "Eletricidade de bioenergia (biomassa, biogás e resíduos), em TWh. Já está dentro de outras renováveis"),
+    "GeothermalAndOtherElectricityTWh": ("DOUBLE", "Eletricidade geotérmica e de outras renováveis sem bioenergia, em TWh. Já está dentro de outras renováveis"),
+    "CoalEnergyTWh": ("DOUBLE", "Carvão na oferta total de energia, em TWh. Inclui o que vira eletricidade"),
+    "OilEnergyTWh": ("DOUBLE", "Petróleo na oferta total de energia, em TWh. Inclui transporte"),
+    "GasEnergyTWh": ("DOUBLE", "Gás na oferta total de energia, em TWh. Inclui o que vira eletricidade"),
+    "NuclearEnergyTWh": ("DOUBLE", "Nuclear na oferta total de energia, em TWh"),
+    "BiofuelsEnergyTWh": ("DOUBLE", "Biocombustíveis na oferta total de energia, em TWh. Já estão dentro das renováveis"),
+    "FossilEnergyTWh": ("DOUBLE", "Carvão, petróleo e gás na oferta total de energia, em TWh"),
+    "RenewablesEnergyTWh": ("DOUBLE", "Renováveis na oferta total de energia, em TWh. Inclui biocombustíveis"),
     "RowHash": ("STRING", "Resumo da linha, usado para gravar só o que mudou"),
 }
 

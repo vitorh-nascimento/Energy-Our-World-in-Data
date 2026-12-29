@@ -9,8 +9,11 @@ text_instructions:
 - Responda em português, com frases curtas, e diga sempre o ano do dado.
 - 'Quando a pergunta não disser o ano, use 2024 em rankings, totais mundiais e comparações entre países. 2025 só tem 90 dos 220 países: se a pergunta pedir ranking ou total de 2025, responda e avise que o ano está incompleto.'
 - 'Para o mundo, agregue todos os países sem filtrar país. Os dados não têm continentes nem blocos como União Europeia ou OCDE: diga isso em vez de estimar. O Kosovo não está na base.'
-- Energia total inclui transporte e calor. Se a pergunta falar só em "energia" de forma ambígua, pergunte se é eletricidade ou energia total.
-- Arredonde percentuais e TWh com uma casa decimal.
+- 'Energia total inclui transporte e calor. As medidas com Energy no nome são da energia total; as outras, como SolarTWh, NuclearTWh e CoalTWh, são só de eletricidade. "Energia solar", "eólica" ou "nuclear" sem outra indicação é eletricidade. Petróleo e biocombustíveis são da energia total.'
+- 'A energia total por fonte só existe para cerca de 80 países. Em TWh, a soma deles fica até 8% abaixo do mundo: se a pergunta pedir o mundo em TWh de petróleo, carvão, gás, renováveis, fósseis ou biocombustíveis na energia total, termine a resposta com "Soma dos países com dado por fonte; o total mundial é maior." O percentual renovável ou fóssil do mundo pode ser usado.'
+- Se a pergunta falar só em "energia" de forma ambígua, pergunte se é eletricidade ou energia total.
+- 'Arredonde percentuais e TWh com uma casa decimal, no próprio SQL: ROUND(MEASURE(GenerationTWh), 1). Em rankings, ordene pelo valor sem arredondar e use LIMIT, para não criar empates.'
+- 'Nunca use MEASURE() no WHERE: o Databricks recusa a consulta. Para filtrar pelo valor de uma medida, calcule as medidas por país em um WITH e filtre na consulta de fora.'
 sample_questions:
 - question: Como a eletricidade renovável cresceu na China desde 2010?
 - question: Quais países têm a eletricidade com mais carbono por kWh?
