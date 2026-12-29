@@ -31,6 +31,9 @@ required_columns = {
     "hydro_electricity_twh", "solar_electricity_twh", "wind_electricity_twh",
     "other_renewables_including_bioenergy_electricity_twh", "fossil_fuels_electricity_twh",
     "renewables_electricity_twh", "electricity_emissions_mtco2eq",
+    "bioenergy_electricity_twh", "other_renewables_excluding_bioenergy_electricity_twh",
+    "coal_energy_twh", "oil_energy_twh", "gas_energy_twh", "nuclear_energy_twh", "biofuels_energy_twh",
+    "fossil_fuels_energy_twh", "renewables_energy_twh",
 }
 header = next(csv.reader([content.split(b"\n", 1)[0].decode("utf-8")]))
 missing_columns = sorted(required_columns - set(header))

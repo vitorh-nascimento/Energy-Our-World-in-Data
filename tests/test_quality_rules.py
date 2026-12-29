@@ -12,15 +12,17 @@ from quality_rules import RULES, build_query  # noqa: E402
 
 TABLES = {"bronze": "bronze", "silver": "silver", "dim": "dim", "fact": "fact"}
 
-# Brasil gera 100 TWh e Alemanha 50. A linha World da bronze tem a soma, 150.
-BRAZIL = (1, 2024, 200, 900, 100, 5, 100, 3, 6, 1, 2, 60, 10, 15, 3, 10, 88, 80)
-GERMANY = (2, 2024, 80, 700, 55, 5, 50, 10, 8, 2, 0, 5, 10, 13, 2, 20, 30, 40)
+# Brasil gera 100 TWh e Alemanha 50. A linha World da bronze tem a soma: 150 de eletricidade e 1600 de energia total.
+BRAZIL = (1, 2024, 200, 900, 100, 5, 100, 3, 6, 1, 2, 60, 10, 15, 3, 10, 88, 80, 3, 0, 50, 400, 100, 20, 90, 550, 330)
+GERMANY = (2, 2024, 80, 700, 55, 5, 50, 10, 8, 2, 0, 5, 10, 13, 2, 20, 30, 40, 1, 1, 150, 250, 180, 0, 10, 580, 120)
 FACT_COLUMNS = [
     "CountrySK", "Year", "Population", "TotalEnergySupplyTWh", "ElectricityDemandTWh",
     "NetElectricityImportsTWh", "ElectricityGenerationTWh", "CoalElectricityTWh", "GasElectricityTWh",
     "OilElectricityTWh", "NuclearElectricityTWh", "HydroElectricityTWh", "SolarElectricityTWh",
     "WindElectricityTWh", "OtherRenewableElectricityTWh", "FossilElectricityTWh",
-    "RenewablesElectricityTWh", "ElectricityEmissionsMtCO2e",
+    "RenewablesElectricityTWh", "ElectricityEmissionsMtCO2e", "BioenergyElectricityTWh",
+    "GeothermalAndOtherElectricityTWh", "CoalEnergyTWh", "OilEnergyTWh", "GasEnergyTWh", "NuclearEnergyTWh",
+    "BiofuelsEnergyTWh", "FossilEnergyTWh", "RenewablesEnergyTWh",
 ]
 
 
@@ -32,8 +34,8 @@ def db():
         con.executemany(f"INSERT INTO {table} VALUES ({', '.join('?' * len(BRAZIL))})", [BRAZIL, GERMANY])
     con.execute("CREATE TABLE dim (CountrySK INT, CountryIsoCode VARCHAR, CountryNamePT VARCHAR)")
     con.execute("INSERT INTO dim VALUES (1, 'BRA', 'Brasil'), (2, 'DEU', 'Alemanha')")
-    con.execute("CREATE TABLE bronze (country VARCHAR, year VARCHAR, electricity_generation_twh VARCHAR)")
-    con.execute("INSERT INTO bronze VALUES ('World', '2024', '150'), ('Brazil', '2024', '100')")
+    con.execute("CREATE TABLE bronze (country VARCHAR, year VARCHAR, electricity_generation_twh VARCHAR, total_energy_twh VARCHAR, fossil_fuels_energy_twh VARCHAR)")
+    con.execute("INSERT INTO bronze VALUES ('World', '2024', '150', '1600', '1130'), ('Brazil', '2024', '100', '900', '550')")
     return con
 
 
@@ -60,6 +62,11 @@ def test_clean_data_passes(db):
         ("UPDATE fact SET CoalElectricityTWh = 4 WHERE CountrySK = 1", "Fóssil diferente de carvão + gás + óleo"),
         ("UPDATE fact SET SolarElectricityTWh = 11 WHERE CountrySK = 1", "Renovável diferente de hidro + solar + eólica + outras"),
         ("UPDATE fact SET NuclearElectricityTWh = 3 WHERE CountrySK = 1", "Geração diferente de renovável + fóssil + nuclear, de 2000 em diante"),
+        ("UPDATE fact SET BioenergyElectricityTWh = 4 WHERE CountrySK = 1", "Outras renováveis diferente de bioenergia + geotérmica e outras"),
+        ("UPDATE fact SET CoalEnergyTWh = 51 WHERE CountrySK = 1", "Energia fóssil diferente de carvão + petróleo + gás"),
+        ("UPDATE fact SET NuclearEnergyTWh = 60 WHERE CountrySK = 1", "Energia total diferente de renovável + fóssil + nuclear"),
+        ("INSERT INTO fact SELECT * REPLACE (3 AS CountrySK, 1600 AS TotalEnergySupplyTWh) FROM fact LIMIT 1", "Energia total dos países longe da linha World, de 2000 a 2024"),
+        ("UPDATE fact SET FossilEnergyTWh = 500 WHERE CountrySK = 1", "Parte fóssil da energia longe da linha World, de 2000 a 2024"),
         # O caso que motivou o projeto: um agregado entra na conta e o total dobra.
         ("INSERT INTO fact SELECT * REPLACE (3 AS CountrySK, 150 AS ElectricityGenerationTWh) FROM fact LIMIT 1", "Soma dos países longe da linha World, de 2000 a 2024"),
     ],

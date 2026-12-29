@@ -31,6 +31,27 @@
         ],
         "column_configs": [
           {
+            "column_name": "BioenergyTWh",
+            "description": [
+              "Eletricidade de biomassa, biogás e resíduos (TWh). Já está dentro de outras renováveis: não some as duas"
+            ],
+            "synonyms": [
+              "bioenergia",
+              "biogás",
+              "biomassa"
+            ]
+          },
+          {
+            "column_name": "BiofuelsEnergyTWh",
+            "description": [
+              "Biocombustíveis na oferta total de energia (TWh). Já estão dentro das renováveis. Só cerca de 60 países têm esse dado"
+            ],
+            "synonyms": [
+              "biocombustíveis",
+              "etanol e biodiesel"
+            ]
+          },
+          {
             "column_name": "CarbonIntensityGCO2PerKWh",
             "description": [
               "Gramas de CO2 equivalente por kWh gerado"
@@ -39,6 +60,15 @@
               "eletricidade mais limpa",
               "eletricidade mais suja",
               "intensidade de carbono"
+            ]
+          },
+          {
+            "column_name": "CoalEnergyTWh",
+            "description": [
+              "Carvão na oferta total de energia (TWh), não só na eletricidade. Só cerca de 80 países têm esse detalhe"
+            ],
+            "synonyms": [
+              "consumo de carvão"
             ]
           },
           {
@@ -58,6 +88,15 @@
             "synonyms": [
               "cobertura",
               "quantos países têm dado"
+            ]
+          },
+          {
+            "column_name": "CountriesWithEnergyMix",
+            "description": [
+              "Quantidade de países com a energia total detalhada por fonte"
+            ],
+            "synonyms": [
+              "cobertura da matriz energética"
             ]
           },
           {
@@ -115,6 +154,25 @@
             ]
           },
           {
+            "column_name": "FossilEnergySharePct",
+            "description": [
+              "Carvão, petróleo e gás divididos pela oferta total de energia, incluindo transporte e calor. Só cerca de 80 países têm esse detalhe"
+            ],
+            "synonyms": [
+              "matriz energética fóssil",
+              "percentual fóssil da energia total"
+            ]
+          },
+          {
+            "column_name": "FossilEnergyTWh",
+            "description": [
+              "Carvão, petróleo e gás na oferta total de energia (TWh). Só cerca de 80 países têm esse detalhe"
+            ],
+            "synonyms": [
+              "oferta de energia fóssil"
+            ]
+          },
+          {
             "column_name": "FossilSharePct",
             "description": [
               "Eletricidade de carvão, gás e óleo dividida pela eletricidade gerada"
@@ -135,12 +193,22 @@
             ]
           },
           {
+            "column_name": "GasEnergyTWh",
+            "description": [
+              "Gás na oferta total de energia (TWh), não só na eletricidade. Só cerca de 80 países têm esse detalhe"
+            ],
+            "synonyms": [
+              "consumo de gás",
+              "gás natural"
+            ]
+          },
+          {
             "column_name": "GasTWh",
             "description": [
               "Gás (TWh), soma dos países e anos filtrados"
             ],
             "synonyms": [
-              "gás natural"
+              "geração a gás"
             ]
           },
           {
@@ -165,6 +233,16 @@
             ]
           },
           {
+            "column_name": "GeothermalAndOtherTWh",
+            "description": [
+              "Eletricidade geotérmica e de outras renováveis sem bioenergia (TWh). Já está dentro de outras renováveis: não some as duas"
+            ],
+            "synonyms": [
+              "geotermia",
+              "geotérmica"
+            ]
+          },
+          {
             "column_name": "HydroTWh",
             "description": [
               "Hidrelétrica (TWh), soma dos países e anos filtrados"
@@ -186,6 +264,15 @@
             ]
           },
           {
+            "column_name": "NuclearEnergyTWh",
+            "description": [
+              "Nuclear na oferta total de energia (TWh). Para eletricidade nuclear use NuclearTWh"
+            ],
+            "synonyms": [
+              "nuclear na energia total"
+            ]
+          },
+          {
             "column_name": "NuclearTWh",
             "description": [
               "Nuclear (TWh), soma dos países e anos filtrados"
@@ -195,22 +282,50 @@
             ]
           },
           {
+            "column_name": "OilEnergyTWh",
+            "description": [
+              "Petróleo na oferta total de energia (TWh), incluindo transporte. Só cerca de 80 países têm esse detalhe"
+            ],
+            "synonyms": [
+              "consumo de petróleo",
+              "petróleo"
+            ]
+          },
+          {
             "column_name": "OilTWh",
             "description": [
               "Óleo (TWh), soma dos países e anos filtrados"
             ],
             "synonyms": [
-              "petróleo"
+              "geração a óleo"
             ]
           },
           {
             "column_name": "OtherRenewablesTWh",
             "description": [
-              "Outras renováveis (TWh), soma dos países e anos filtrados"
+              "Bioenergia, geotérmica e outras renováveis (TWh). Exclui hidro, solar e eólica"
             ],
             "synonyms": [
-              "bioenergia",
-              "biomassa"
+              "outras fontes renováveis"
+            ]
+          },
+          {
+            "column_name": "RenewablesEnergySharePct",
+            "description": [
+              "Energia renovável dividida pela oferta total de energia, incluindo transporte e calor. Só cerca de 80 países têm esse detalhe"
+            ],
+            "synonyms": [
+              "matriz energética renovável",
+              "percentual renovável da energia total"
+            ]
+          },
+          {
+            "column_name": "RenewablesEnergyTWh",
+            "description": [
+              "Renováveis na oferta total de energia (TWh), com biocombustíveis. Só cerca de 80 países têm esse detalhe"
+            ],
+            "synonyms": [
+              "oferta de energia renovável"
             ]
           },
           {
@@ -285,8 +400,11 @@
           "Responda em português, com frases curtas, e diga sempre o ano do dado.",
           "Quando a pergunta não disser o ano, use 2024 em rankings, totais mundiais e comparações entre países. 2025 só tem 90 dos 220 países: se a pergunta pedir ranking ou total de 2025, responda e avise que o ano está incompleto.",
           "Para o mundo, agregue todos os países sem filtrar país. Os dados não têm continentes nem blocos como União Europeia ou OCDE: diga isso em vez de estimar. O Kosovo não está na base.",
-          "Energia total inclui transporte e calor. Se a pergunta falar só em \"energia\" de forma ambígua, pergunte se é eletricidade ou energia total.",
-          "Arredonde percentuais e TWh com uma casa decimal."
+          "Energia total inclui transporte e calor. As medidas com Energy no nome são da energia total; as outras, como SolarTWh, NuclearTWh e CoalTWh, são só de eletricidade. \"Energia solar\", \"eólica\" ou \"nuclear\" sem outra indicação é eletricidade. Petróleo e biocombustíveis são da energia total.",
+          "A energia total por fonte só existe para cerca de 80 países. Em TWh, a soma deles fica até 8% abaixo do mundo: se a pergunta pedir o mundo em TWh de petróleo, carvão, gás, renováveis, fósseis ou biocombustíveis na energia total, termine a resposta com \"Soma dos países com dado por fonte; o total mundial é maior.\" O percentual renovável ou fóssil do mundo pode ser usado.",
+          "Se a pergunta falar só em \"energia\" de forma ambígua, pergunte se é eletricidade ou energia total.",
+          "Arredonde percentuais e TWh com uma casa decimal, no próprio SQL: ROUND(MEASURE(GenerationTWh), 1). Em rankings, ordene pelo valor sem arredondar e use LIMIT, para não criar empates.",
+          "Nunca use MEASURE() no WHERE: o Databricks recusa a consulta. Para filtrar pelo valor de uma medida, calcule as medidas por país em um WITH e filtre na consulta de fora."
         ]
       }
     ],
@@ -337,6 +455,20 @@
         ]
       },
       {
+        "id": "0eecf3a765545a8ca39a6430ec544f55",
+        "question": [
+          "Qual foi o consumo de gás natural da Rússia em 2024, em TWh?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(GasEnergyTWh), 1) AS GasEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Rússia' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
         "id": "16b5a162f84655c981d0287709d93d9c",
         "question": [
           "Quanto a China gerou com carvão em 2024?"
@@ -346,6 +478,20 @@
             "format": "SQL",
             "content": [
               "SELECT ROUND(MEASURE(CoalTWh), 1) AS CoalTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'China' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1da492ce885a5740a5226987462ec7b5",
+        "question": [
+          "Qual foi a parte fóssil da energia total do mundo em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(FossilEnergySharePct), 1) AS FossilEnergySharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024"
             ]
           }
         ]
@@ -435,6 +581,48 @@
         ]
       },
       {
+        "id": "3c7ec9c58063570f92ca8103ff27751f",
+        "question": [
+          "Quanta eletricidade geotérmica a Islândia gerou em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(GeothermalAndOtherTWh), 1) AS GeothermalAndOtherTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Islândia' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "44b5c83eda6d502cae983c1905d812b1",
+        "question": [
+          "Quanta eletricidade o Japão gerou com gás em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(GasTWh), 1) AS GasTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Japão' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4d8eabb682935fdf8b93ee6803a7cf77",
+        "question": [
+          "Quanta eletricidade a Austrália gerou com combustíveis fósseis em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(FossilTWh), 1) AS FossilTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Austrália' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
         "id": "50888d5e144c595a910daccc6152bf24",
         "question": [
           "Qual era a intensidade de carbono da eletricidade da Polônia em 2024?"
@@ -463,6 +651,76 @@
         ]
       },
       {
+        "id": "5e19c5e07d1e5eb6b605700e983a6241",
+        "question": [
+          "Quanta eletricidade a Arábia Saudita gerou com óleo em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(OilTWh), 1) AS OilTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Arábia Saudita' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "67599d761b755b71ab5d2275a7d5c78c",
+        "question": [
+          "Quanta eletricidade o Brasil gerou com bioenergia em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(BioenergyTWh), 1) AS BioenergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Brasil' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6b58be40e2ee53e5824d8437ea923aeb",
+        "question": [
+          "Qual foi o consumo total de carvão da China em 2024, em TWh, incluindo o uso fora da eletricidade?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(CoalEnergyTWh), 1) AS CoalEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'China' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6e52f454902f5e389579970e6d6553d2",
+        "question": [
+          "Quanta eletricidade a Islândia gerou com biomassa em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(BioenergyTWh), 1) AS BioenergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Islândia' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "71a789b2391555099d046b07688f9682",
+        "question": [
+          "Compare a parte renovável da eletricidade e a da energia total da Alemanha, por ano, de 2020 a 2024."
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT Year, ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct, ROUND(MEASURE(RenewablesEnergySharePct), 1) AS RenewablesEnergySharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Alemanha' AND Year BETWEEN 2020 AND 2024 GROUP BY Year ORDER BY Year"
+            ]
+          }
+        ]
+      },
+      {
         "id": "71b57a9ef4bc5c3bab0daf821ffaa3bd",
         "question": [
           "Qual foi a parte fóssil da eletricidade mundial em 2010?"
@@ -472,6 +730,76 @@
             "format": "SQL",
             "content": [
               "SELECT ROUND(MEASURE(FossilSharePct), 1) AS FossilSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2010"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "7af84410f5215a25a4e75b750a5ba758",
+        "question": [
+          "Quantos países têm a energia total detalhada por fonte em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT MEASURE(CountriesWithEnergyMix) AS CountriesWithEnergyMix FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "7b1f4f94af4d59c780ebfa8de5ac34ca",
+        "question": [
+          "Quantos TWh de eletricidade renovável a Índia gerou em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(RenewablesTWh), 1) AS RenewablesTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Índia' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "7fb659a410bc56deb78809cf386d32d7",
+        "question": [
+          "Quantos TWh de renováveis há na oferta total de energia do Brasil em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(RenewablesEnergyTWh), 1) AS RenewablesEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Brasil' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "8bfb051b75bf585bae6c0f5fd8fea2a7",
+        "question": [
+          "Quais 5 países mais geraram energia hidrelétrica em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT CountryPT, ROUND(MEASURE(HydroTWh), 1) AS HydroTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT HAVING MEASURE(HydroTWh) IS NOT NULL ORDER BY HydroTWh DESC LIMIT 5"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "9094001b890759ea846250f4c03de4aa",
+        "question": [
+          "Quais 3 países mais usaram biocombustíveis em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT CountryPT, ROUND(MEASURE(BiofuelsEnergyTWh), 1) AS BiofuelsEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT HAVING MEASURE(BiofuelsEnergyTWh) IS NOT NULL ORDER BY BiofuelsEnergyTWh DESC LIMIT 3"
             ]
           }
         ]
@@ -505,6 +833,20 @@
         ]
       },
       {
+        "id": "aefda97e85b750c5b81dc02d29349986",
+        "question": [
+          "Quanta eletricidade a Indonésia gerou com outras renováveis, sem contar hidro, solar e eólica, em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(OtherRenewablesTWh), 1) AS OtherRenewablesTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Indonésia' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
         "id": "b338b78aeb6050c7a6c15c8c9b119e7c",
         "question": [
           "Quais 3 países mais geraram energia solar em 2024?"
@@ -519,6 +861,20 @@
         ]
       },
       {
+        "id": "bb07b65adca75894962d3c21f6a94bb6",
+        "question": [
+          "Qual foi a parte renovável da energia total do Brasil em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(RenewablesEnergySharePct), 1) AS RenewablesEnergySharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Brasil' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
         "id": "ce004b2b117150c8a3033da47e9c6c93",
         "question": [
           "Quanto de eletricidade o Brasil gerou em 2024?"
@@ -528,6 +884,48 @@
             "format": "SQL",
             "content": [
               "SELECT ROUND(MEASURE(GenerationTWh), 1) AS GenerationTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Brasil' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dda02bfae1875746bce29facecee4b2d",
+        "question": [
+          "Quantos TWh de petróleo os Estados Unidos consumiram em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(OilEnergyTWh), 1) AS OilEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Estados Unidos' AND Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ed6e23ae48135b4aaab84bd23a6edbd2",
+        "question": [
+          "Entre os países com oferta total de energia acima de 1.000 TWh em 2024, quais 5 têm a maior parte renovável da energia total?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "WITH paises AS (SELECT CountryPT, MEASURE(TotalEnergySupplyTWh) AS TotalEnergySupplyTWh, MEASURE(RenewablesEnergySharePct) AS Parte FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024 GROUP BY CountryPT) SELECT CountryPT, ROUND(Parte, 1) AS RenewablesEnergySharePct FROM paises WHERE TotalEnergySupplyTWh > 1000 AND Parte IS NOT NULL ORDER BY Parte DESC LIMIT 5"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "edfa42b9ef1e566cba298d6307e47979",
+        "question": [
+          "Quantos TWh de nuclear há na oferta total de energia da França em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(NuclearEnergyTWh), 1) AS NuclearEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'França' AND Year = 2024"
             ]
           }
         ]
@@ -556,6 +954,20 @@
             "format": "SQL",
             "content": [
               "SELECT ROUND(MEASURE(RenewablesSharePct), 1) AS RenewablesSharePct FROM our_world_in_data.gold_layer.energy_metrics WHERE Year = 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f45d55efe3d9550d8cca08edfe5275fe",
+        "question": [
+          "Quantos TWh de combustíveis fósseis há na oferta total de energia da Índia em 2024?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(MEASURE(FossilEnergyTWh), 1) AS FossilEnergyTWh FROM our_world_in_data.gold_layer.energy_metrics WHERE CountryPT = 'Índia' AND Year = 2024"
             ]
           }
         ]

@@ -29,7 +29,17 @@ spark.sql("""
             CAST(other_renewables_including_bioenergy_electricity_twh AS DOUBLE) AS OtherRenewableElectricityTWh,
             CAST(fossil_fuels_electricity_twh AS DOUBLE)                         AS FossilElectricityTWh,
             CAST(renewables_electricity_twh AS DOUBLE)                           AS RenewablesElectricityTWh,
-            CAST(electricity_emissions_mtco2eq AS DOUBLE)                        AS ElectricityEmissionsMtCO2e
+            CAST(electricity_emissions_mtco2eq AS DOUBLE)                        AS ElectricityEmissionsMtCO2e,
+            -- Nas próximas colunas, "_energy_" é oferta total de energia. A fonte detalha por fonte cerca de 80 países.
+            CAST(bioenergy_electricity_twh AS DOUBLE)                            AS BioenergyElectricityTWh,
+            CAST(other_renewables_excluding_bioenergy_electricity_twh AS DOUBLE) AS GeothermalAndOtherElectricityTWh,
+            CAST(coal_energy_twh AS DOUBLE)                                      AS CoalEnergyTWh,
+            CAST(oil_energy_twh AS DOUBLE)                                       AS OilEnergyTWh,
+            CAST(gas_energy_twh AS DOUBLE)                                       AS GasEnergyTWh,
+            CAST(nuclear_energy_twh AS DOUBLE)                                   AS NuclearEnergyTWh,
+            CAST(biofuels_energy_twh AS DOUBLE)                                  AS BiofuelsEnergyTWh,
+            CAST(fossil_fuels_energy_twh AS DOUBLE)                              AS FossilEnergyTWh,
+            CAST(renewables_energy_twh AS DOUBLE)                                AS RenewablesEnergyTWh
         FROM our_world_in_data.bronze_layer.energy
         WHERE iso_code IS NOT NULL
     )

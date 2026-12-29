@@ -76,10 +76,22 @@ metric_views:
     - geração eólica
   - column_name: OtherRenewablesTWh
     description:
-    - Outras renováveis (TWh), soma dos países e anos filtrados
+    - Bioenergia, geotérmica e outras renováveis (TWh). Exclui hidro, solar e eólica
+    synonyms:
+    - outras fontes renováveis
+  - column_name: BioenergyTWh
+    description:
+    - 'Eletricidade de biomassa, biogás e resíduos (TWh). Já está dentro de outras renováveis: não some as duas'
     synonyms:
     - bioenergia
     - biomassa
+    - biogás
+  - column_name: GeothermalAndOtherTWh
+    description:
+    - 'Eletricidade geotérmica e de outras renováveis sem bioenergia (TWh). Já está dentro de outras renováveis: não some as duas'
+    synonyms:
+    - geotérmica
+    - geotermia
   - column_name: CoalTWh
     description:
     - Carvão (TWh), soma dos países e anos filtrados
@@ -89,12 +101,12 @@ metric_views:
     description:
     - Gás (TWh), soma dos países e anos filtrados
     synonyms:
-    - gás natural
+    - geração a gás
   - column_name: OilTWh
     description:
     - Óleo (TWh), soma dos países e anos filtrados
     synonyms:
-    - petróleo
+    - geração a óleo
   - column_name: DemandTWh
     description:
     - Demanda de eletricidade (TWh), soma dos países e anos filtrados
@@ -118,6 +130,61 @@ metric_views:
     synonyms:
     - energia primária
     - consumo total de energia
+  - column_name: RenewablesEnergyTWh
+    description:
+    - Renováveis na oferta total de energia (TWh), com biocombustíveis. Só cerca de 80 países têm esse detalhe
+    synonyms:
+    - oferta de energia renovável
+  - column_name: FossilEnergyTWh
+    description:
+    - Carvão, petróleo e gás na oferta total de energia (TWh). Só cerca de 80 países têm esse detalhe
+    synonyms:
+    - oferta de energia fóssil
+  - column_name: CoalEnergyTWh
+    description:
+    - Carvão na oferta total de energia (TWh), não só na eletricidade. Só cerca de 80 países têm esse detalhe
+    synonyms:
+    - consumo de carvão
+  - column_name: OilEnergyTWh
+    description:
+    - Petróleo na oferta total de energia (TWh), incluindo transporte. Só cerca de 80 países têm esse detalhe
+    synonyms:
+    - petróleo
+    - consumo de petróleo
+  - column_name: GasEnergyTWh
+    description:
+    - Gás na oferta total de energia (TWh), não só na eletricidade. Só cerca de 80 países têm esse detalhe
+    synonyms:
+    - gás natural
+    - consumo de gás
+  - column_name: NuclearEnergyTWh
+    description:
+    - Nuclear na oferta total de energia (TWh). Para eletricidade nuclear use NuclearTWh
+    synonyms:
+    - nuclear na energia total
+  - column_name: BiofuelsEnergyTWh
+    description:
+    - Biocombustíveis na oferta total de energia (TWh). Já estão dentro das renováveis. Só cerca de 60 países têm esse dado
+    synonyms:
+    - biocombustíveis
+    - etanol e biodiesel
+  - column_name: RenewablesEnergySharePct
+    description:
+    - Energia renovável dividida pela oferta total de energia, incluindo transporte e calor. Só cerca de 80 países têm esse detalhe
+    synonyms:
+    - matriz energética renovável
+    - percentual renovável da energia total
+  - column_name: FossilEnergySharePct
+    description:
+    - Carvão, petróleo e gás divididos pela oferta total de energia, incluindo transporte e calor. Só cerca de 80 países têm esse detalhe
+    synonyms:
+    - matriz energética fóssil
+    - percentual fóssil da energia total
+  - column_name: CountriesWithEnergyMix
+    description:
+    - Quantidade de países com a energia total detalhada por fonte
+    synonyms:
+    - cobertura da matriz energética
   - column_name: RenewablesSharePct
     description:
     - Eletricidade renovável dividida pela eletricidade gerada. Para um grupo de países, soma antes de dividir

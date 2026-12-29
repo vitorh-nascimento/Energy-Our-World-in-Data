@@ -18,6 +18,13 @@ A base é um CSV com 130 colunas e uma linha por lugar e ano. "Lugar" pode ser o
 
 O projeto separa os países dos agregados, define o tipo de cada coluna e confere o total a cada carga.
 
+O dataset também mostra a diferença entre eletricidade e energia total, que inclui transporte e calor:
+
+| Parte renovável em 2024 | Eletricidade | Energia total |
+|---|---:|---:|
+| Brasil | 87,3% | 35,8% |
+| Mundo (soma dos países) | 32,0% | 8,1% |
+
 ## Arquitetura
 
 ```mermaid
@@ -25,7 +32,7 @@ flowchart LR
     A[CSV do Our World in Data] --> B[Bronze<br/>texto original]
     B --> C[Silver<br/>tipos e países com ISO]
     C --> D[Gold<br/>dim_country e fact_energy]
-    D --> E{12 regras<br/>de qualidade}
+    D --> E{17 regras<br/>de qualidade}
     E -->|falhou| X[Job termina com erro]
     D --> F[Metric view<br/>energy_metrics]
     F --> G[Dashboard]
@@ -49,25 +56,25 @@ Tudo fica no catálogo `our_world_in_data`. Job, dashboard e Genie Space são cr
 - **Só grava o que mudou.** Cada linha tem um hash. Rodar o job de novo com o mesmo arquivo não altera a tabela de fatos.
 - **Chave por código ISO.** Se a fonte mudar o nome de um país, a linha é atualizada e a chave continua a mesma.
 - **Percentual é soma dividida por soma.** A tabela de fatos guarda só valores em TWh. A conta fica na metric view, uma vez só.
-- **O total é conferido.** Uma das 12 regras compara a soma dos países com a linha "World", de 2000 a 2024, com 1% de folga.
+- **O total é conferido.** Duas das 17 regras comparam a soma dos países com a linha "World", de 2000 a 2024, com 1% de folga: uma para a eletricidade, outra para a energia total. Uma terceira confere a parte fóssil da energia, com folga de 1 ponto percentual.
 - **Dados fora do bundle.** Catálogo e schemas são criados por um notebook. Assim, `databricks bundle destroy` remove job, dashboard e Genie, mas não apaga os dados.
 
 ## Genie Space
 
 As fontes, instruções e perguntas de teste ficam em [spaces/energia_no_mundo](spaces/energia_no_mundo), em YAML. O [GenieOps](https://github.com/vitorh-nascimento/databricks-genie-ops) valida esses arquivos e gera o JSON que o bundle publica.
 
-São 20 perguntas de teste, cada uma com o SQL esperado. Elas cobrem os erros mais prováveis: total mundial, ano incompleto, nome em português, percentual de um grupo de países e energia total em vez de eletricidade.
+São 41 perguntas de teste, cada uma com o SQL esperado, e toda medida aparece em pelo menos uma. Elas cobrem os erros mais prováveis: total mundial, ano incompleto, nome em português, percentual de um grupo de países e energia total em vez de eletricidade.
 
-Em 29/12/2026 o Genie publicado respondeu às 20 perguntas e, depois, a uma versão de cada uma com outras palavras:
+Em 29/12/2026 o Genie publicado respondeu às 41 perguntas e a uma versão de cada uma com outras palavras. O GenieOps executou o SQL de cada resposta e comparou os valores com os do SQL esperado, aceitando colunas a mais:
 
-| Critério | Perguntas originais | Com outras palavras |
+| Rodada | Perguntas originais | Com outras palavras |
 |---|---:|---:|
-| Valores iguais aos do SQL esperado | 20 de 20 | 19 de 20 |
-| Comparação estrita do GenieOps | 10 de 20 | 13 de 20 |
+| Primeira | 38 de 41 | 40 de 41 |
+| Depois dos ajustes | 41 de 41 | 41 de 41 |
 
-A comparação estrita reprova a resposta que traz uma coluna a mais, como o país ou o ano. Na primeira rodada, ela também reprovou três respostas por causa dos nomes de coluna do gabarito, corrigidos antes da segunda. Por isso os valores foram conferidos à parte, com um script que aceita colunas extras.
+Na primeira rodada, três respostas vieram sem arredondar e uma usou `MEASURE()` no `WHERE`, que o Databricks recusa. As instruções do Genie passaram a tratar dos dois casos. O gabarito de um ranking também foi corrigido: ele ordenava pelo valor arredondado e criava um empate.
 
-O único erro real foi em "Top 5 em emissões da eletricidade em 2024": o Genie gerou um SQL inválido e não respondeu. A mesma pergunta, na forma original, foi respondida corretamente.
+As instruções foram ajustadas com essas mesmas perguntas, então o resultado final não garante acerto em perguntas novas.
 
 ## Como executar
 
@@ -79,11 +86,21 @@ databricks bundle run etl_energia
 databricks bundle deploy
 ```
 
-Na primeira vez, a ordem importa: o Databricks só cria o Genie Space se a metric view já existir, e quem cria a metric view é o job. Depois disso, basta `databricks bundle deploy`.
+Na primeira vez, a ordem importa: o Databricks só cria o Genie Space se a metric view já existir, e quem cria a metric view é o job. Repita os três comandos, na mesma ordem, sempre que uma medida for criada ou alterada na metric view. Nos outros casos, basta `databricks bundle deploy`.
 
 O bundle procura um SQL warehouse chamado `Serverless Starter Warehouse`, o nome usado no Free Edition. Para usar outro, acrescente `--var warehouse_id=<ID>` aos comandos de deploy.
 
 O job tem um agendamento mensal, criado pausado.
+
+Para medir a qualidade das respostas do Genie publicado:
+
+```bash
+genieops benchmark energia_no_mundo --env prod --mode live --expand-paraphrases
+```
+
+Antes, preencha `space_id` e `warehouse_id` em `space.yaml`, só na sua máquina. O ID do Genie Space aparece em `databricks bundle summary`.
+
+O GenieOps faz cada pergunta ao Genie, executa o SQL que ele gerou e compara os valores com os do SQL esperado.
 
 Para alterar o Genie Space, edite os arquivos YAML e gere o JSON de novo:
 
@@ -106,8 +123,12 @@ Os testes rodam as regras de qualidade no DuckDB, sem precisar do Databricks. Pa
 
 Em 29/12/2026, em computação serverless:
 
-- O job rodou de ponta a ponta e as 12 regras passaram.
-- As 16 colunas numéricas da tabela de fatos têm a mesma quantidade de valores e a mesma soma do CSV original.
+- O job rodou de ponta a ponta e as 17 regras passaram.
+- As 25 colunas numéricas da tabela de fatos têm a mesma quantidade de valores e a mesma soma do CSV original.
+- Todas as consultas do dashboard rodaram e devolveram dados.
+
+Na versão anterior, com 12 regras, também foi conferido:
+
 - Em uma nova execução com o mesmo arquivo, o `MERGE` leu 17.480 linhas e não alterou nenhuma.
 - Com os dados da China duplicados em uma consulta de teste, as regras acusaram o erro.
 
@@ -115,6 +136,7 @@ Em 29/12/2026, em computação serverless:
 
 - **A checagem avisa, mas não desfaz a carga.** As regras rodam depois do `MERGE`. Se uma falhar, o job termina com erro, mas o dashboard e o Genie já leem os dados novos. Para voltar, use o histórico do Delta (`RESTORE TABLE`).
 - **2025 está incompleto.** Só 90 países têm dado de geração. Para ranking e total mundial, o dashboard e o Genie usam 2024, com 196 países.
+- **A energia total por fonte cobre poucos países.** Em 2024, 79 têm a parte renovável e 74 a fóssil. Eles representam bem o percentual mundial, mas a soma em TWh fica abaixo da linha "World": 5,6% no petróleo em 2024. O Genie tem instrução para avisar disso, mas nem sempre avisa: em um teste, avisou em 1 de 3 perguntas.
 - **O Kosovo fica fora**, porque não tem código ISO na fonte.
 - **Antes de 2000 os dados são parciais.** Só 81 países têm geração informada, e em cerca de 200 linhas o total não bate com a soma das fontes. O dashboard começa em 2000.
 - **Energia total não é comparável com versões antigas da base.** A fonte trocou "energia primária" por "oferta total de energia", com outro método de cálculo.
