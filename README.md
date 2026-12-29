@@ -74,7 +74,20 @@ Em 29/12/2026 o Genie publicado respondeu às 41 perguntas e a uma versão de ca
 
 Na primeira rodada, três respostas vieram sem arredondar e uma usou `MEASURE()` no `WHERE`, que o Databricks recusa. As instruções do Genie passaram a tratar dos dois casos. O gabarito de um ranking também foi corrigido: ele ordenava pelo valor arredondado e criava um empate.
 
-As instruções foram ajustadas com essas mesmas perguntas, então o resultado final não garante acerto em perguntas novas.
+### Perguntas novas
+
+As instruções foram ajustadas com essas mesmas perguntas, então acertar todas não garante acerto em perguntas novas. Por isso, no mesmo dia, o Genie respondeu a dois conjuntos que não estão no repositório. Cada pergunta foi feita duas vezes:
+
+| Conjunto | Com valor esperado | Sobre os limites da base |
+|---|---:|---:|
+| Antes das últimas instruções | 44 de 48 | 16 de 16 |
+| Depois, com outras perguntas | 47 de 48 | 9 de 12 |
+
+As perguntas sobre limites pedem o que a base não tem, como preço ou União Europeia, ou exigem um aviso, como o de que 2025 está incompleto.
+
+O primeiro conjunto mostrou três erros: usar 2024 para "ano passado", responder a soma de dez anos como média e dar o 1º lugar ao Brasil em um ranking em que ele é o 4º. Quatro instruções novas tratam desses casos e do arredondamento. Repetidas três vezes, as três perguntas vieram certas. As 82 respostas do teste anterior continuaram certas.
+
+A comparação automática aprovou 38 e 44 das 48 respostas. As outras foram conferidas à mão, e entraram como certas as que tinham diferença de 0,1 no arredondamento, sinal trocado só no resultado do SQL ou gabarito ruim. Os dois conjuntos têm perguntas diferentes, então a passagem de 44 para 47 não mede sozinha o efeito das instruções.
 
 ## Como executar
 
@@ -137,6 +150,7 @@ Na versão anterior, com 12 regras, também foi conferido:
 - **A checagem avisa, mas não desfaz a carga.** As regras rodam depois do `MERGE`. Se uma falhar, o job termina com erro, mas o dashboard e o Genie já leem os dados novos. Para voltar, use o histórico do Delta (`RESTORE TABLE`).
 - **2025 está incompleto.** Só 90 países têm dado de geração. Para ranking e total mundial, o dashboard e o Genie usam 2024, com 196 países.
 - **A energia total por fonte cobre poucos países.** Em 2024, 79 têm a parte renovável e 74 a fóssil. Eles representam bem o percentual mundial, mas a soma em TWh fica abaixo da linha "World": 5,6% no petróleo em 2024. O Genie tem instrução para avisar disso, mas nem sempre avisa: em um teste, avisou em 1 de 3 perguntas.
+- **O Genie ainda erra.** Quando perguntado quanto o Brasil gerou "este ano", uma vez usou 2024 sem avisar e na outra somou todos os anos. Também errou, em uma de duas tentativas, o país que mais reduziu a geração a carvão. Confira o SQL da resposta antes de usar um número.
 - **Lugares sem código ISO ficam fora.** São o Kosovo e países que deixaram de existir: URSS, Iugoslávia, Tchecoslováquia, Alemanha Oriental, Alemanha Ocidental e Sérvia e Montenegro.
 - **As emissões são de ciclo de vida.** Por isso, fontes como solar, eólica e nuclear também têm emissão.
 - **Antes de 2000 os dados são parciais.** Só 81 países têm geração informada, e em cerca de 200 linhas o total não bate com a soma das fontes. O dashboard começa em 2000.
